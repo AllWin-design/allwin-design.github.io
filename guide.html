@@ -23,7 +23,7 @@ li{margin:2px 0}
 .box{background:#16212B;border-radius:12px;padding:12px 16px;margin:14px 0}
 .cta{display:block;text-align:center;background:#2F81F7;color:#fff;text-decoration:none;border-radius:12px;padding:12px;margin:22px 0;font-weight:600}
 .nav{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-top:26px}
-.ad{margin:26px 0;min-height:60px}
+.ad{margin:26px 0}.ad:empty{display:none}
 footer{max-width:720px;margin:0 auto;padding:16px 18px 30px;border-top:1px solid #22303c;font-size:12.5px;color:#8B98A5;line-height:1.8}
 footer a{color:#8B98A5}
 </style>
@@ -74,8 +74,12 @@ footer a{color:#8B98A5}
 <h2>五、這些數字適合怎麼用</h2>
 <p>這是給球迷理解比賽用的資訊參考：哪場勢均力敵、哪隊被高估、傷兵影響多大。它不能預知結果，單場的運氣成分很大，請把它當成看球時的另一個角度，而不是答案。</p>
 <a class="cta" href="nba/#tab=games">打開 App 看今天的預測</a><p style="font-size:14px;color:#8B98A5;text-align:center">Android：Google Play 搜尋「籃球賽事預測」・iPhone／iPad 用 Safari 開本網站・🎁 新用戶免費試用 3 天</p>
-<div class="ad"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5661648631944918" data-ad-slot="7968217717" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>
+<div class="ad" id="adbox"></div>
+<script>(function(){try{if(Intl.DateTimeFormat().resolvedOptions().timeZone!=="Asia/Taipei")return;
+var i=document.createElement("ins");i.className="adsbygoogle";i.style.display="block";
+i.setAttribute("data-ad-client","ca-pub-5661648631944918");i.setAttribute("data-ad-slot","7968217717");
+i.setAttribute("data-ad-format","auto");i.setAttribute("data-full-width-responsive","true");
+document.getElementById("adbox").appendChild(i);(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}})();</script>
 </main>
 <footer>
 所有內容由統計模型與歷史數據產生，僅供資訊參考及娛樂用途；機率只代表可能性，猜錯的場次也全部公開。<br>
