@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玉二聖母線上籤筒</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 莊重、溫和，像家中神桌前的安靜
+   IDEA: 神桌上的籤筒與一對竹頭筊，依一般信徒的求籤程序
+   PICTURE: 八仙綵＋聖母圖＋竹籤筒（會搖、會跳出一支籤）＋竹頭筊
+   COLOUR and TYPE: 廟紅、金色點綴、宣紙白；Noto Serif TC
+   LAYOUT: 八仙綵 → 聖母 → 籤筒/筊 → 訊息與按鈕 → 籤詩紙 → 步驟 → 總覽 → 紀錄 */
+:root{color-scheme:light dark;
+--bg:light-dark(#faf4e8,#1a0f0c);--paper:light-dark(#fffaf0,#2a1a14);
+--ink:light-dark(#2b1a12,#f3e6d2);--mute:light-dark(#7a6252,#bba48f);
+--red:#a8201a;--red2:light-dark(#8c1a15,#c7372d);--gold:#d6a23e;--line:light-dark(#e6d6bd,#4a3226)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Serif TC","Songti TC","PMingLiU",serif;overflow-x:clip}
+header{text-align:center;padding:0 0 10px;color:var(--red2)}
+.cai{position:relative;max-width:1000px;margin:0 auto;container-type:inline-size}
+.cai img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px #0003)}
+.cai h1{position:absolute;left:37.9%;width:25.7%;top:24.6%;height:28.1%;margin:0;display:grid;place-items:center}
+.cai h1 span{font-size:4.9cqw;font-weight:900;line-height:1;letter-spacing:.06em;color:#ffd98a;text-shadow:0 0 .3em #ffb84d88,0 .06em 0 #6d1410;white-space:nowrap}
+.deity{margin:0 auto 6px;max-width:420px}.deity img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 20px #0003}
+/* 玉二聖母點頭：整尊往下沉 5px、停一下再回來，加一圈淡淡金光；圖片本身不改 */
+@keyframes nod{0%{transform:translateY(0)}30%{transform:translateY(5px)}60%{transform:translateY(5px)}100%{transform:translateY(0)}}
+@keyframes halo{0%,100%{box-shadow:0 6px 20px #0003}30%,60%{box-shadow:0 6px 20px #0003,0 0 0 2px #d6a23e80,0 0 28px 8px #ffd98a99}}
+.goddess.nod{animation:nod 2.1s ease-in-out,halo 2.1s ease-in-out}
+main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+.stage{position:relative;height:340px;display:grid;place-items:center}
+.pic{position:relative;width:100%;max-width:420px;height:100%;display:grid;place-items:center}
+#tube{position:relative;height:270px;transform-origin:50% 92%}
+#tube .tb{height:100%;width:auto;display:block;position:relative;z-index:2;filter:drop-shadow(0 8px 10px #0003)}
+#tube.shake{animation:shk .14s linear infinite}
+@keyframes shk{0%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}100%{transform:rotate(-7deg)}}
+#pick{position:absolute;z-index:1;left:50%;top:2%;width:9.6%;height:56%;margin-left:-4.8%;border-radius:5px;background:linear-gradient(#d2402e 0 15%,transparent 15%),linear-gradient(90deg,#c9a066,#efd4a0,#c9a066);transition:transform .6s cubic-bezier(.2,.9,.3,1.3)}
+#pick.up{transform:translateY(-55%);z-index:3}
+.jiao{display:none;gap:18px;align-items:center;justify-content:center}
+#tubeG{padding-top:60px}.stage.jmode #tubeG{display:none}.stage.jmode .jiao{display:flex}
+.jw{display:block}.jw img{width:clamp(120px,36vw,170px);height:auto;display:block;filter:drop-shadow(0 6px 6px #0003)}
+.toss .jw{animation:toss .7s ease-out}
+@keyframes toss{0%{transform:translateY(-120px) rotate(-200deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#tube.shake,.toss .jw{animation:none}#pick{transition:none}.goddess.nod{animation:halo 2.1s ease-in-out}}
+.snd{position:absolute;bottom:2px;right:0;z-index:4;min-height:38px;padding:0 12px;font-size:13px;font-weight:500;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--mute)}
+.msg{text-align:center;min-height:3.2em;margin:4px 0 12px}
+.msg b{display:block;font-size:24px;color:var(--red2)}
+.msg span{color:var(--mute);font-size:15px}
+.or{flex-basis:100%;text-align:center;color:var(--mute);font-size:16px;line-height:1}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 26px;border-radius:12px;border:0;cursor:pointer}
+.main{background:var(--red);color:#fff6e3;font-size:19px;box-shadow:0 3px 0 #6d1410}
+.main:active{transform:translateY(2px);box-shadow:0 1px 0 #6d1410}
+.sub{background:transparent;color:var(--red2);border:1.5px solid var(--red2)}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+/* 稟告：記下求籤人與所問之事 */
+.ask{max-width:460px;margin:0 auto 4px;font-size:15px}
+.ask summary{cursor:pointer;text-align:center;color:var(--red2);list-style:none;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.ask summary::-webkit-details-marker{display:none}
+.askf{display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:6px}
+.askf label{display:grid;gap:4px;color:var(--mute)}
+.askf input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:38px;padding:0 13px;font-size:15px;font-weight:500;border-radius:99px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.guide{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:18px 0;font-size:16px}
+.guide ol{margin:6px 0 0;padding-inline-start:1.4em}
+/* 籤詩紙 */
+.slip{display:none;position:relative;margin:22px auto 0;max-width:420px;background:#fff7e0;color:#2b1a12;border:3px solid var(--red);border-radius:6px;box-shadow:0 0 0 6px #fff7e0,0 0 0 8px var(--gold),0 10px 30px #0003;padding:20px 18px}
+.slip.show{display:block}
+.slip .hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--red);padding-bottom:8px;color:var(--red)}
+.slip .no{font-size:28px;font-weight:900}
+.slip .gr{font-size:18px;font-weight:700;padding:2px 10px;border:1.5px solid var(--red);border-radius:6px}
+.slip .meta{font-size:15px;color:#6a5040;margin:8px 0 6px;text-align:center}
+.pw{position:relative}
+.poem{display:flex;flex-direction:row-reverse;justify-content:center;gap:14px;margin:12px 0 4px}
+.poem div{writing-mode:vertical-rl;font-size:23px;font-weight:700;letter-spacing:.12em;line-height:1.2}
+.seal{position:absolute;left:2px;bottom:4px;width:58px;height:58px;border:3px solid #c42a1f;border-radius:5px;box-shadow:inset 0 0 0 3px #fff7e0,inset 0 0 0 4.5px #c42a1f;color:#c42a1f;display:grid;place-items:center;transform:rotate(-8deg);opacity:.9;pointer-events:none}
+.seal span{writing-mode:vertical-rl;font-weight:900;font-size:18px;line-height:1.05;height:2.1em;letter-spacing:0;display:block}
+.jie{border-top:1px dashed #a8201a;margin-top:12px;padding-top:10px;font-size:17px;line-height:1.7}.sj{display:grid;gap:2px;margin:6px 0 0;font-size:16px;line-height:1.6}.sj div{display:grid;grid-template-columns:4.4em minmax(0,1fr);gap:8px;align-items:baseline}.sj dt{color:#a8201a;font-weight:700}.sj dd{margin:0}
+.jie b{color:#a8201a;margin-inline-end:.6em}
+.who{border-top:1px dashed #c9a77a;margin-top:12px;padding-top:8px;text-align:center;font-size:15px;color:#6a5040;line-height:1.6;overflow-wrap:anywhere}
+.slip .foot{font-size:14px;color:#6a5040;text-align:center;margin-top:10px}
+.acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.acts button{min-height:44px;padding:0 16px;font-size:16px;color:#8c1a15;border-color:#8c1a15}
+h2{font-size:24px;margin:34px 0 8px;color:var(--red2)}
+.search{width:100%;appearance:auto;cursor:pointer;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+/* 求籤紀錄 */
+.hl{list-style:none;padding:0;margin:8px 0 0}
+.hl button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline;text-align:start;min-height:48px;padding:8px 6px;border-radius:0;background:transparent;border-bottom:1px solid var(--line);color:var(--ink);font-weight:500;font-size:16px}
+.hl .hd2{color:var(--mute);font-size:14px;white-space:nowrap}
+.hl .hq{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hl .hn{color:var(--red2);font-weight:700;white-space:nowrap}
+.hnote{font-size:14px;color:var(--mute);margin:8px 0 0}
+.linkbtn{min-height:44px;padding:0 0 0 6px;background:none;color:var(--red2);font-weight:500;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin-top:30px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#2b1a12ee;color:#fff6e3;padding:10px 16px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.modal{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:60}
+.modal[hidden]{display:none}
+.mbox{background:var(--paper);color:var(--ink);border-radius:14px;padding:14px;max-width:440px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.mbox [hidden]{display:none!important}
+.mbox img{width:100%;height:auto;display:block;border-radius:8px}
+.mbox p{font-size:15px;color:var(--mute);margin:10px 0 0}
+.mbox textarea{width:100%;min-height:240px;margin-top:10px;font:inherit;font-size:16px;line-height:1.6;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.mbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.btnlike{display:inline-grid;place-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--red);color:#fff6e3;text-decoration:none;font-weight:700}
+/* 手機：一打開就看得到按鈕 */
+@media(max-width:600px){
+  main{padding-top:4px}
+  .deity{max-width:min(420px,50vw);margin-bottom:0}
+  .stage{height:220px}
+  #tubeG{padding-top:44px}
+  #tube{height:166px}
+  .jw img{width:clamp(104px,32vw,150px)}
+  .msg{margin:0 0 4px;min-height:0}
+  .msg b{font-size:22px}
+  .btns{margin-top:6px}
+  h2{margin-top:28px}
+}
+/* 問事類別、稟告範例 */
+.chipnote{margin:0;font-size:14px;color:var(--mute)}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff6e3}
+.prayt{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:6px;line-height:1.75;color:var(--ink)}
+.prayt h4{margin:6px 0 2px;font-size:15px;color:var(--red2)}
+.prayt p{margin:0}
+.prayt .ph,.prayt .tip{color:var(--mute)}
+.prayt .tip{margin-top:8px;font-size:14px}
+.sj .hit{background:#a8201a1a;border-radius:8px;padding:4px 8px;margin:0 -8px 4px}
+.sj .hit dd{font-weight:700}
+.bigb{right:auto;left:0}
+/* 求籤步驟：預設收起來 */
+.guide summary{cursor:pointer;list-style:none;color:var(--red2)}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:"　點開看 ▾";font-size:14px;color:var(--mute)}
+.guide[open] summary::after{content:"　收起來 ▴"}
+/* 大字 */
+html.big body{font-size:20px}
+html.big .msg b{font-size:28px}html.big .msg span{font-size:18px}
+html.big .main{font-size:22px;min-height:56px}html.big .sub{font-size:19px}
+html.big .snd{font-size:15px}
+html.big .ask{font-size:18px}html.big .askf input{font-size:19px}html.big .chips button{font-size:18px}
+html.big .chipnote,html.big .prayt .tip{font-size:16px}html.big .prayt h4{font-size:18px}
+html.big .guide{font-size:19px}html.big .guide summary::after{font-size:16px}
+html.big .slip .no{font-size:32px}html.big .slip .gr{font-size:21px}
+html.big .poem div{font-size:28px}html.big .jie{font-size:20px}html.big .sj{font-size:19px}
+html.big .who,html.big .slip .foot{font-size:17px}html.big .acts button{font-size:18px}
+html.big .search{font-size:19px}html.big .hl button{font-size:18px}html.big .hl .hd2,html.big .hnote,html.big .linkbtn{font-size:16px}
+html.big h2{font-size:28px}
+</style>
+</head>
+<body>
+<header>
+<div class="cai"><img src="img/cai.webp" alt="八仙綵" width="1400" height="357"><h1><span>玉二聖母</span></h1></div>
+</header>
+<main>
+<figure class="deity"><img class="goddess" src="img/yu2.webp" alt="玉二聖母" width="720" height="720"></figure>
+
+<div class="stage" id="stage">
+<button type="button" class="snd" id="snd" aria-pressed="true">音效：開</button>
+<button type="button" class="snd bigb" id="bigb" aria-pressed="false">大字：關</button>
+<div class="pic" role="img" aria-label="籤筒與竹頭筊">
+<div id="tubeG"><div id="tube"><div id="pick"></div><img src="img/tube.webp" alt="籤筒" class="tb"></div></div>
+<div class="jiao"><span class="jw"><img id="j1" alt=""></span><span class="jw"><img id="j2" alt=""></span></div>
+</div>
+</div>
+
+<div class="msg" id="msg" aria-live="polite"><b>誠心稟告</b><span>向聖母稟告姓名、生日、住址與所問之事</span></div>
+<details class="ask" id="ask">
+<summary id="askSum">記下求籤人與所問之事（可不填）</summary>
+<div class="askf">
+<label>求籤人<input id="who" maxlength="12" placeholder="例如：阿明" autocomplete="off"></label>
+<label>所問之事<input id="what" maxlength="30" placeholder="例如：工作要不要換" autocomplete="off"></label>
+<p class="chipnote">問的是哪一類？選了以後，籤詩解會把這一項標出來。</p>
+<div class="chips" aria-label="所問類別"><button type="button" aria-pressed="false">近期運勢</button><button type="button" aria-pressed="false">身體健康</button><button type="button" aria-pressed="false">謀事創業</button><button type="button" aria-pressed="false">求財問福</button><button type="button" aria-pressed="false">姻緣感情</button><button type="button" aria-pressed="false">考試升遷</button><button type="button" aria-pressed="false">居家環境</button><button type="button" aria-pressed="false">尋找失物</button><button type="button" aria-pressed="false">官司訴訟</button><button type="button" aria-pressed="false">生男育女</button></div>
+</div>
+</details>
+<details class="ask pray" id="pray">
+<summary>不知道怎麼稟告？看範例</summary>
+<div class="prayt" id="prayt"></div>
+</details>
+<div class="btns" id="btns"></div>
+
+<div class="slip" id="slip" aria-live="polite"></div>
+
+<details class="guide" id="guide">
+<summary><b>求籤步驟</b></summary>
+<ol>
+<li>洗手、整理儀容，在聖母神前點香或雙手合十，心存誠敬。</li>
+<li>向聖母稟告自己的姓名、出生年月日、住址，再說明想請示的事。一次只問一件事。不知道怎麼說，可以點「不知道怎麼稟告？看範例」。也可以按「記下求籤人與所問之事」填寫、選問事類別，會印在籤詩上，領籤詩時也會把那一項籤詩解標出來（可不填）。</li>
+<li>擲筊請示聖母可否求籤：聖筊（一正一反）就可以求籤；笑筊代表問題還沒說清楚，再稟告一次；陰筊代表時機未到，改天再求。</li>
+<li>按「搖籤」，搖出一支籤。加到主畫面的 App 版也可以直接搖一搖手機。</li>
+<li>擲筊確認是不是這支籤：要連續三個聖筊才算數；中途不是聖筊，就按「重搖」重新抽，抽過的籤不會再出現。手邊沒有筊的話，可以用「線上擲筊」。</li>
+<li>三聖筊後領籤詩，對照籤詩與籤詩解。可以按「唸給我聽」，也可以分享籤詩圖給家人，或複製文字；看不懂的地方，可以請廟方或懂得解籤的人幫忙。</li>
+<li>最後向聖母叩謝，雙手合十謝恩。</li>
+</ol>
+</details>
+
+<h2>籤詩總覽</h2>
+<select class="search" id="sel" aria-label="選擇籤號查看籤詩"><option value="">請選擇籤號查看籤詩</option></select>
+<div class="slip" id="slip2" aria-live="polite"></div>
+
+<section id="hsec" hidden>
+<h2>求籤紀錄</h2>
+<ul class="hl" id="hl"></ul>
+<p class="hnote">紀錄只存在這支手機的瀏覽器裡。<button type="button" class="linkbtn" id="hclr">清除紀錄</button></p>
+</section>
+<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。</p>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<div class="modal" id="modal" hidden>
+<div class="mbox" role="dialog" aria-modal="true" aria-label="籤詩">
+<img id="mimg" alt="籤詩圖">
+<textarea id="mtext" readonly hidden></textarea>
+<p id="mtip"></p>
+<div class="mbtns"><a id="mdl" class="btnlike" download>儲存圖片</a><button type="button" class="sub" id="mclose">關閉</button></div>
+</div>
+</div>
+
+<script>
+{
+const D=[
+["用九卦","真金經火煉千回","此物原是七寶魁","惟有良工成大器","流傳萬古不沉埋"],
+["乾卦","君臣千載一朝逢","雲龍風虎兩相從","好看孤忠扶社稷","巍巍一柱直擎空"],
+["坤卦","真是真非不可欺","此心惟有鬼神知","一輪明月清無底","自有雲開雨散時"],
+["屯卦","君思千里任遨遊","動用經營盡自由","福祿生來皆注定","勸君得意便宜休"],
+["蒙卦","除戒精誠禮貌容","金爐一炷好香濃","災如雲雨隨時散","禍若塵埃掃地空"],
+["需卦","邪徑崎嶇行路難","好登舟楫渡前灘","雖有巨浪相驚駭","倏忽終朝達故山"],
+["訟卦","斬斷妖精正道開","誰知魔鬼又重來","清燈一點飛蛾滅","卻向爐中覓死灰"],
+["師卦","瘟癀毒氣靄如雲","一鬼纔呼百鬼聞","廣結善緣收善果","神明為爾護家門"],
+["比卦","行役匆匆任去程","所求心事自豐盈","縱有訛言來破壞","也須終始有完成"],
+["小畜卦","符水救人人不信","又無情意訪醫家","自將惡業遮身眼","莫道陰光不佑他"],
+["履卦","咒詛千般欲害人","豈知正直有神明","不見觀音經裡說","咒詛原來及本身"],
+["泰卦","水遠山遙去不歸","佳人悵望守空帷","一輪明月圓又缺","之子于歸賦式微"],
+["否卦","普天星宿大光輝","善惡人心禍福基","命裡有求終須有","看看枯木會生枝"],
+["同人卦","濟川雖急無舟楫","大廈將成少棟樑","雖有天時無地利","勸君端坐細思量"],
+["大有卦","萬桂叢中第一枝","勸君折取莫遲疑","割烹版築登台輔","富貴榮華自有時"],
+["謙卦","民樂昇平共喜歡","大田多稼粟如拳","南蠻北狄多珍寶","不去求名亦得官"],
+["豫卦","罡魁煞氣黑旗揚","天神遊遍鎮北方","但見魔頭遙指處","齋壇受戒喜非常"],
+["隨卦","步入羊腸過險坑","病軀沉重未蘇生","若遇鼠猴能過得","渾如久雨喜初晴"],
+["蠱卦","正好中秋月一輪","十分光彩照乾坤","無端卻被西來雨","多少人家半掩門"],
+["臨卦","氣味當時正好求","信他言語便宜休","惹得胸中萬斛愁","只因牛鼠爭先後"],
+["觀卦","永夜沉沉人寂靜","銀河西沒眾星稀","須臾雞唱三更徹","回首東方已吐輝"],
+["噬嗑卦","斷盡爐灰豈復燃","枉勞心力求神仙","騎龍駕鶴歸天去","井邑逍遙非昔年"],
+["賁卦","禍不厭禳禳自滅","福不厭作作自生","早晚誠心修善果","自然家宅保康寧"],
+["剝卦","根已枯焦再長芽","磨成白玉又無瑕","誠心自有誠心報","莫待當前酒債賒"],
+["復卦","威鳳翱翔鸚鵡喚","祥雲飄渺天花散","寶蓮座上放光明","直到此時方可看"],
+["无妄卦","光明蠟燭當風烈","螢火飛蛾來附熱","但因貪得眼前花","不知性命隨煙滅"],
+["大畜卦","烜日何曾照覆盆","如今且在暗中存","不久貴人提扶起","賀君再睹得乾坤"],
+["頤卦","赫赫名聲到日邊","皇恩一日喜三遷","如今直上青雲去","滾滾公侯世代傳"],
+["大過卦","顯幽之理一般同","終有誠心便感通","不用煎湯並煎藥","一杯清水有奇功"],
+["坎卦","號令生平有異聲","誰遣將軍不進兵","但見進前休退后","天威到處不留停"],
+["離卦","增減欺瞞世務多","天眼開時怎奈何","眼前事事皆如意","百般計較終難遂"],
+["咸卦","封書欲達意中心","雁斷魚沉未有音","此去三山應不遠","茫茫阻隔世間塵"],
+["恆卦","香案梳頭待玉皇","誠心一念與天通","但願始終堅此節","自然福祿永無窮"],
+["遯卦","火裡生蓮世所稀","鐵船過海遇風時","可憐天下蒼生眼","不識公侯未遇時"],
+["大壯卦","廟裡燒香禱祝祈","園中納履卻生疑","不如閉口深藏舌","只此方能免是非"],
+["晉卦","食餘須用收盂缽","莫作流連吐不回","歸去急時閉牖戶","他日口舌復重來"],
+["明夷卦","夙駕摧裝趕路行","許多機會在前程","若我行時不知變","安得他人莫與爭"],
+["家人卦","夜行把火中途滅","寂靜人家門半徹","敲門打戶喚他來","無火誰能吹得熱"],
+["睽卦","虔誠稽首向蒼天","天庭高高不可攀","臨到渴時方掘井","工夫未盡力先殫"],
+["蹇卦","恭惟恭養恩難報","好嘆如今盡孝誠","莫道他時方有悔","看看風燭幾時停"],
+["解卦","萬層梯級甚崔巍","上到嶺頭喚不歸","一朝墜落深坑底","方悔當時不早回"],
+["損卦","靈籤告爾爾當知","莫把心腸盡靠伊","他是蛇心並虎口","要將骨肉去充饑"],
+["益卦","有人相愛饋蒸豚","滿望周旋福厚恩","皆人及手相吞咳","官法如爐不赦君"],
+["夬卦","禱爾神祇求稱遂","若去爭光皆得意","東西南北俱吉利","勸君得意便宜休"],
+["姤卦","咸池洗出日東方","影到中天萬國同","此去三山應不遠","安排閭里近天光"],
+["萃卦","沐出麒麟妙色身","老君抱送麒麟兒","仙女獻花龍吐水","牟尼頂上一珠星"],
+["升卦","神道無言自有靈","人言雖巧卻無憑","百般巧計終難遂","空使凡夫仰望情"],
+["困卦","功成行滿去朝天","卻遣雷司造化權","沛澤為霖蘇旱歲","要將人物保安全"],
+["井卦","誦得黃庭數百言","一盂清水滿爐香","風草連天波浪闊","坐看江海變成田"],
+["革卦","吾身本是同胎出","何必相爭分骨肉","人生未足何時足","不如兩下各休已"],
+["鼎卦","神仙指出神仙宅","世上凡人皆不識","青龍守護百餘年","先到之人方可得"],
+["震卦","咒得蟲兒已離房","抱成鴨子出房籠","非吾族類心中異","用盡工夫總是空"],
+["艮卦","蕩蕩茫茫何處尋","遍求田野入山林","力不負人人負力","見而不取亦勞心"],
+["漸卦","滌盡淘沙始見金","白頭方始遇知音","太公八十成家業","只恐人人不用心"],
+["歸妹卦","群鳥相呼日又西","各從安分託身棲","人從生處求安樂","何必之秦又適齊"],
+["豐卦","凶人終日為不善","他是獸心假人面","不知天網甚恢恢","勸君急急回頭轉"],
+["旅卦","急躡雲梯步月宮","嫦娥許我折枝郎","騎鯨變化登踏去","乘龍走馬合天罡"],
+["巽卦","急雪風雲日暮天","絲綸之下莫行船","潮來水滿魚難覓","好脫簑衣月下眠"],
+["兌卦","如花色豔正新鮮","粉蝶黃蜂盡日穿","不覺東風吹散去","丹青依舊似去年"],
+["渙卦","律管吹灰春復秋","鳥飛兔走勢難留","勸君合並勤耰種","淡酒圍棋遣歲憂"],
+["節卦","令行到手莫推辭","自歌自舞自徘徊","雞鳴相聞消息近","姻緣夙世不須媒"],
+["中孚卦","保佑黃金數百兩","心中要買又無錢","不見觀音經裡說","空即是色色是空"],
+["小過卦","生得人身吾體全","但存平直無私曲","廣結善緣收善果","天地分明注福田"],
+["既濟卦","大海終須納細流","高山起得白雲收","飛來飛去無蹤跡","不知飛去在何州"],
+["未濟卦","帝德光明齊日月","祥雲繚繞遍乾坤","利益蒼生無以報","朝暮禮拜謝皇恩"],
+["用六卦","敕賜嚴威威可畏","必然邪魔如粉碎","三清大道放光明","一點塵埃無掛礙"]
+];
+const S=[
+["近期運勢：虛心自處，不宜逞強妄動。","身體健康：慢慢調理，無憂。","謀事創業：計畫不週，還要多思考。","求財問福：不強求。","男女姻緣：夫唱婦隨，有福氣。","考試升遷：勤修有成。","居家環境：穩定中求進展。","尋找失物：不必再浪費精神。","官司訴訟：見好就收，纏訟無益。","生男育女：如願。"],
+["近期運勢：得意忘形會惹事，要小心。","身體健康：來勢洶洶，小心照顧，無憂。","謀事創業：苦心籌畫，終究一場空。","求財問福：有錢也留不住。","姻緣感情：美滿姻緣多珍惜。","考試升遷：得意。","居家環境：發展有限。","尋找失物：枉費精神。","官司訴訟：傷財無意義。","生男育女：先去看醫生。"],
+["近期運勢：心無定向難享福。","身體健康：自己要有信心。","謀事創業：缺少助力，難成事。","求財問福：三餐無虞免再求。","姻緣感情：得來不易，惜緣。","考試升遷：還要努力。","居家環境：辛勞度日求平安。","尋找失物：放棄。","官司訴訟：有轉圜空間。","生男育女：可得。"],
+["近期運勢：只求平穩。","身體健康：心理治療比吃藥更有效。","謀事創業：雜音多，中途生變。","求財問福：右手進、左手出，財來財去。","姻緣感情：聚少離多。","考試升遷：尚待加緊努力。","居家環境：安享清福，富貴難求。","尋找失物：枉費工夫。","官司訴訟：早罷手，留餘地，植福田。","生男育女：求神賜福。"],
+["近期運勢：勤儉自持。","身體健康：安心調養，無憂。","謀事創業：徒勞無益，動不如靜。","求財問福：只求穩定。","姻緣感情：郎有心，伊無意，等機緣。","考試升遷：還得努力。","居家環境：平安就是福。","尋找失物：難尋。","官司訴訟：放下身段好舒緩。","生男育女：如願。"],
+["近期運勢：處處障礙，冷靜面對。","身體健康：心情放輕鬆，無憂。","謀事創業：獲得支持有表現。","求財問福：財來又去，錯失機會。","姻緣感情：三心兩意，好事多磨。","考試升遷：還要努力。","居家環境：家運不濟，換新環境為宜。","尋找失物：難尋找。","官司訴訟：得理也耗財。","生男育女：先去看醫生。"],
+["近期運勢：繼續努力，漸漸獲得肯定。","身體健康：藥不見效，病情起伏不定。","謀事創業：受肯定，創業不難，慢慢回收。","求財問福：財來財去不強求。","姻緣感情：反反覆覆傷精神。","考試升遷：競爭者多，還要多用心。","居家環境：一家和樂平安。","尋找失物：找不到。","官司訴訟：耗財傷神，無意義。","生男育女：如願。"],
+["近期運勢：好景不常在，謹慎為宜。","身體健康：病因複雜，換個醫生仔細檢查。","謀事創業：輕舉妄動會被拖下水。","求財問福：付出多，宜保守。","姻緣感情：挑三揀四，錯失機緣。","考試升遷：競爭激烈，還要更專心努力。","居家環境：只求平安。","尋找失物：找不回來了。","官司訴訟：花錢消災。","生男育女：如願。"],
+["近期運勢：辛勞過日，避免惹事。","身體健康：該休息了，不宜再勞心。","謀事創業：意見多，難成事。","求財問福：賺錢容易守財難。","姻緣感情：姻緣天注定，要珍惜。","考試升遷：成績好，運氣差。","居家環境：乏善可陳，換環境為宜。","尋找失物：僥倖可找回。","官司訴訟：趁機會下樓梯。","生男育女：做健康檢查，有機會。"],
+["近期運勢：先苦後甘，辛勤有得。","身體健康：病因複雜，求神保佑。","謀事創業：獨自奮鬥待良機。","求財問福：時機未到，慢慢來。","姻緣感情：眼高手低空嘆氣。","考試升遷：只差臨門一腳。","居家環境：非聚財之地，何必留戀。","尋找失物：沒希望。","官司訴訟：耗時傷神，早該罷手。","生男育女：先去看醫生。"],
+["近期運勢：靠親友扶助，清淡過日。","身體健康：看醫生也得靠自己調養。","謀事創業：白費力氣。","求財問福：不強求。","姻緣感情：當心被破壞。","考試升遷：還要用心。","居家環境：清靜過日。","尋找失物：難找。","官司訴訟：得理，抒解可待。","生男育女：求神得福。"],
+["近期運勢：懂得生活會花錢。","身體健康：病情起伏，注意飲食有轉機。","謀事創業：各有計較。","求財問福：財來財去。","姻緣感情：觀念不一，難應付。","考試升遷：考運不佳。","居家環境：有志難伸多困擾。","尋找失物：沒有希望。","官司訴訟：費時費力枉費錢。","生男育女：先去看醫生。"],
+["近期運勢：不可貪求，只求清靜過日。","身體健康：時有變化，要相信醫生的專業。","謀事創業：賠錢惹麻煩。","求財問福：保持既有便是福。","姻緣感情：得人緣，難選擇。","考試升遷：僧多粥少，還要多費心。","居家環境：住得平安。","尋找失物：快尋找，有希望。","官司訴訟：理直氣壯，舒緩有望。","生男育女：有求必應。"],
+["近期運勢：多事之秋，不宜魯莽。","身體健康：藥效不彰，換醫生診治。","謀事創業：缺少幫手，不如先充實自己。","求財問福：有進帳，須善用。","姻緣感情：兩情相悅也得徵求父母同意。","考試升遷：只差臨門一腳，加油。","居家環境：難享福，求平安。","尋找失物：把握時效可以找回來。","官司訴訟：惹事端，損精神，傷和氣。","生男育女：注意自身調養，如願。"],
+["近期運勢：辛勤過日。","身體健康：趕快訪良醫，不宜拖延。","謀事創業：獲得資助，才能進行。","求財問福：辛勤有得。","姻緣感情：高姿態，溝通不容易。","考試升遷：再用心，有機會。","居家環境：暫時安居，求富貴等機會。","尋找失物：尋找可得。","官司訴訟：費時耗財無意義。","生男育女：如願。"],
+["近期運勢：行善最樂。","身體健康：相信醫生的專業，自己更要有信心。","謀事創業：枉費心力。","求財問福：施比受更有福。","姻緣感情：各有堅持，難溝通。","考試升遷：還要用心。","居家環境：平安就是福。","尋找失物：遠在他鄉，找不到了。","官司訴訟：糾纏耗錢財。","生男育女：如願。"],
+["近期運勢：守成平安。","身體健康：要注意飲食起居。","謀事創業：獲得肯定，有作為。","求財問福：只差臨門一腳，錢給飛了。","姻緣感情：人緣好反受阻礙。","考試升遷：搶得先機有希望。","居家環境：漸入佳境。","尋找失物：趕快就近尋找。","官司訴訟：聽取親友的意見有好處。","生男育女：如願。"],
+["近期運勢：近利難得，把眼光放遠。","身體健康：慢慢調養才能根治。","謀事創業：小心被拖下水。","求財問福：固守既有，保存實力，以待來日。","姻緣感情：相欠債，不是冤家不聚頭。","考試升遷：得意。","居家環境：發展不容易，能搬遷最好。","尋找失物：不容易，要多費心。","官司訴訟：有理自可解套。","生男育女：宿願得償。"],
+["近期運勢：心有餘，力不足。","身體健康：病根難斷，趕快求良醫，不可大意。","謀事創業：奮力一搏。","求財問福：求財不嫌少，有得。","姻緣感情：人緣好，審慎選擇。","考試升遷：靠自己實力，盡力而為。","居家環境：沒多大幫助，換環境。","尋找失物：被藏在陰暗處，一時難發現。","官司訴訟：託親友協調有轉機。","生男育女：可得。"],
+["近期運勢：平穩。","身體健康：尊重醫生的專業，無憂。","謀事創業：血本無歸。","求財問福：來得快，去得急。","姻緣感情：波折多，要珍惜。","考試升遷：何故懷疑自己的實力，要有信心。","居家環境：不用懷疑。","尋找失物：可以找回來。","官司訴訟：要放手，否則自己吃虧。","生男育女：求神賜福。"],
+["近期運勢：辛勤有得，漸入佳境。","身體健康：病情不單純，慢慢調養。","謀事創業：成不了氣候，徒增疲勞。","求財問福：賺錢辛苦，勿要求過高。","姻緣感情：有緣才相聚，多珍惜。","考試升遷：得償宿願。","居家環境：可以安居。","尋找失物：浪費精神。","官司訴訟：有貴人從中斡旋。","生男育女：先去看醫生。"],
+["近期運勢：有好機會卻難掌握。","身體健康：藥效不彰，換醫生仔細檢查病因。","謀事創業：缺少助力事難成。","求財問福：只求守成，莫貪圖。","姻緣感情：鏡花水月緣分薄。","考試升遷：錯失機會。","居家環境：暫且安居。","尋找失物：找不到了。","官司訴訟：花錢抒解。","生男育女：求神賜福。"],
+["近期運勢：雜事煩心，逐一抒解。","身體健康：看醫生也得求神明保佑。","謀事創業：生意投資有去無回。","求財問福：財神爺擦身而過。","姻緣感情：三心兩意誤姻緣。","考試升遷：不虛此行。","居家環境：此處發展潛力有限。","尋找失物：可以找回來。","官司訴訟：討不了便宜，見好就收。","生男育女：先去看醫生。"],
+["近期運勢：平順。","身體健康：心情開朗自然康復。","謀事創業：何必尋麻煩。","求財問福：不強求。","姻緣感情：為人作嫁衣裳。","考試升遷：還要努力。","居家環境：是非之地，不必戀棧。","尋找失物：有希望找回。","官司訴訟：花錢了事。","生男育女：可喜。"],
+["近期運勢：凡事多變化，且待良機。","身體健康：注意飲食起居，無憂。","謀事創業：得不償失，不宜魯莽進行。","求財問福：美景在望。","姻緣感情：還要多溝通，不可全拋一片心。","考試升遷：只差臨門一腳，再努力。","居家環境：紛紛擾擾麻煩多。","尋找失物：有機會找回。","官司訴訟：毫無意義，趁勢收場。","生男育女：神明賜福，可喜。"],
+["近期運勢：花錢享受。","身體健康：節制飲食比吃藥有效。","謀事創業：有心一搏，收成看日後。","求財問福：操之過急反傷財。","姻緣感情：雜音多，好事難成。","考試升遷：有佳音。","居家環境：發展不容易，只求平安。","尋找失物：枉費精神。","官司訴訟：順勢息事。","生男育女：如願。"],
+["近期運勢：自食其力而無怨。","身體健康：藥效不彰，另找醫生。","謀事創業：先求安穩，待時而發。","求財問福：機會難得，要把握。","姻緣感情：情投意合也要尊重家長的意見。","考試升遷：繼續努力有表現。","居家環境：是非之地不宜久居。","尋找失物：找得到。","官司訴訟：趕緊收網，不宜再拖。","生男育女：必有佳音。"],
+["近期運勢：謹守既有成果，快樂過日。","身體健康：藥效不彰，趕緊尋求名醫。","謀事創業：賠錢事業不要勉強。","求財問福：下半年要把握。","姻緣感情：一廂情願難成事。","考試升遷：還要多用心。","居家環境：散財之地不宜戀棧。","尋找失物：難找回。","官司訴訟：理直氣壯，自有公斷。","生男育女：可喜。"],
+["近期運勢：辛勤自持。","身體健康：病情起伏，求神保佑。","謀事創業：奮力一搏有表現。","求財問福：安穩得福。","姻緣感情：想東想西難捉摸。","考試升遷：僥倖可得。","居家環境：處變不驚有後福。","尋找失物：白費力氣。","官司訴訟：不得不罷手。","生男育女：先去看醫生。"],
+["近期運勢：獲得關照，生活愜意。","身體健康：病因複雜，盡快追查癥結。","謀事創業：創業容易守成難。","求財問福：理財能力不足，到手成空。","姻緣感情：高姿態不好商量。","考試升遷：平時勤用功，考運卻不佳。","居家環境：乏善可陳，換個新環境為宜。","尋找失物：枉費精神。","官司訴訟：見機收場，愈拖愈不利。","生男育女：先去看醫生。"],
+["近期運勢：有意外之喜。","身體健康：病來得急，不可大意。","謀事創業：孤掌難鳴，不成事。","求財問福：會花錢，懂得生活。","姻緣感情：話不投機半句多。","考試升遷：有機會。","居家環境：難發展，只求平安。","尋找失物：早就沒了，不用找尋。","官司訴訟：沒勝算，不宜再拖。","生男育女：如願。"],
+["近期運勢：吃力不討好。","身體健康：難根治，必須找出癥結處。","謀事創業：用心籌謀，卻得不到實質利益。","求財問福：省吃節用，不強求。","姻緣感情：個性不合，各有選擇。","考試升遷：還要努力。","居家環境：不平靜，換環境為宜。","尋找失物：難找。","官司訴訟：找機會下樓梯，不能拖。","生男育女：如願以償。"],
+["近期運勢：在盼望和期待中過日。","身體健康：病情多變，需要耐心治療。","謀事創業：有信心，事可為。","求財問福：漂浮不定難守財。","姻緣感情：意志堅定，自能美滿。","考試升遷：勝券在握，卻遭受意外的阻擾。","居家環境：風風雨雨，不是久居之地。","尋找失物：希望渺茫。","官司訴訟：及時罷手，不宜節外生枝。","生男育女：先去看醫生。"],
+["近期運勢：英雄無用武之地。","身體健康：多事之秋，細心調養。","謀事創業：四處奔走，一無所得。","求財問福：春天有轉機。","姻緣感情：還有意見，要先溝通。","考試升遷：再用心，僥倖可得。","居家環境：雜事煩心，揮之不去，搬遷最好。","尋找失物：盡快尋找有希望。","官司訴訟：負薪救火，愈演愈烈。","生男育女：先去看醫生。"],
+["近期運勢：毅然向前，不負辛勞。","身體健康：藥效不彰，速速訪求名醫。","謀事創業：吃得苦中苦，有表現。","求財問福：錢沒賺到，先換得一身疲憊。","姻緣感情：反覆不安。","考試升遷：成績好也要看運氣。","居家環境：前景看好，要堅持。","尋找失物：找不到了。","官司訴訟：花錢費時又不討好。","生男育女：求神賜福。"],
+["近期運勢：稍有疏失，麻煩立至，多謹慎。","身體健康：病根糾纏，保養身體比吃藥更有效。","謀事創業：獲得贊同，放手一搏。","求財問福：理財能力不足。","姻緣感情：長上作主，美夢成真。","考試升遷：盡心盡力，有佳音。","居家環境：不必多疑。","尋找失物：用心尋找可得。","官司訴訟：花錢了事。","生男育女：得貴子。"],
+["近期運勢：好處得不到，只求心安。","身體健康：病因不單純，換個醫生仔細檢查。","謀事創業：判斷有落差，再審慎思考。","求財問福：財神爺擦身而過。","姻緣感情：另有選擇。","考試升遷：競爭激烈，對手搶得先機，奈何。","居家環境：得不到助益，暫居無妨。","尋找失物：找得到，也要不回來。","官司訴訟：託親友化解。","生男育女：如願。"],
+["近期運勢：維持現狀待時機。","身體健康：相信醫生的專業，多休息，無憂。","謀事創業：過程多變化，三思而後行。","求財問福：財運佳，要把握機會。","姻緣感情：各有堅持難和諧。","考試升遷：只差臨門一腳，繼續努力。","居家環境：不要懷疑。","尋找失物：難找回。","官司訴訟：稍忍耐，已將落幕。","生男育女：積善人家有福氣。"],
+["近期運勢：運勢不佳，保守為宜。","身體健康：吃藥無效，去看心理醫生。","謀事創業：不宜節外生枝。","求財問福：有福無財。","姻緣感情：眼高手低，理念不同。","考試升遷：奮力一搏，僥倖可得。","居家環境：非久安之地，換新環境為宜。","尋找失物：難找。","官司訴訟：糾纏不清，趁機會罷手。","生男育女：先去看醫生。"],
+["近期運勢：支出多，進帳少，宜保守。","身體健康：病情難纏，求神保佑。","謀事創業：創業容易，何時獲利要深思。","求財問福：財神爺不好商量。","姻緣感情：不急躁，慢慢談出好結果。","考試升遷：不強求。","居家環境：乏善可陳，該換個新環境。","尋找失物：找不到。","官司訴訟：理直氣壯，必可擺平。","生男育女：得貴兒。"],
+["近期運勢：得意之時要知足惜福。","身體健康：藥效不彰，換醫生再診察。","謀事創業：慎重考慮，小心被拖下水。","求財問福：保持既有，不再強求。","姻緣感情：欲速則不達。","考試升遷：意外受阻礙。","居家環境：可安居。","尋找失物：多用心，有希望。","官司訴訟：得親友斡旋，可以擺平。","生男育女：可喜。"],
+["近期運勢：靠自己努力。","身體健康：病情複雜，藥效不彰，細心調養。","謀事創業：量力而為。","求財問福：收支難平衡，理財能力不足。","姻緣感情：個性不合，可望不可及。","考試升遷：還要多用心。","居家環境：是非多，何須戀棧。","尋找失物：枉費精神。","官司訴訟：託親友尋求解套為宜。","生男育女：先去看醫生。"],
+["近期運勢：多作公益添福致祥。","身體健康：病根難除，慢慢調養，不可急攻。","謀事創業：計畫不週，再思考。","求財問福：不求添財，只問如何善用既有資源。","姻緣感情：不能互相尊重包容難相處。","考試升遷：得意。","居家環境：可安居。","尋找失物：不急躁可以找到。","官司訴訟：不罷手，吃虧大。","生男育女：積善人家必有後。"],
+["近期運勢：是獨善潛修，充實自己之時。","身體健康：換個醫生診治，無憂。","謀事創業：計畫不周延，不宜妄動。","求財問福：得財，不嫌少。","姻緣感情：人緣好，坐這山看那山，反為不美。","考試升遷：下功夫，有機會。","居家環境：只求平穩。","尋找失物：多用心可尋回。","官司訴訟：花錢求心安。","生男育女：如願。"],
+["近期運勢：勞心勞力，安分待時。","身體健康：相信醫生的專業，逐漸康復。","謀事創業：三思而後行。","求財問福：強求無益。","姻緣感情：緣分未到徒傷神。","考試升遷：盡心力，不強求。","居家環境：辛勤費力，只求平安。","尋找失物：難找。","官司訴訟：傷精神無意義，及時罷手。","生男育女：無憂。"],
+["近期運勢：平順穩當。","身體健康：規律的生活比吃藥更有效。","謀事創業：先求穩定再謀發展。","求財問福：得意。","姻緣感情：情投意合，多珍惜。","考試升遷：勝券在握。","居家環境：順遂平安。","尋找失物：可望找回。","官司訴訟：佔上風就該罷手。","生男育女：如願以償。"],
+["近期運勢：靠自己的本事取勝。","身體健康：病情起伏，趕緊換個醫生檢查病因。","謀事創業：紙上談兵不切實際。","求財問福：得而復失空嘆氣。","姻緣感情：錯失機會傷精神。","考試升遷：盡心盡力，不計得失。","居家環境：沒助益，不必戀棧。","尋找失物：難找。","官司訴訟：清官明斷，獲得抒解。","生男育女：可得。"],
+["近期運勢：運勢低迷，以防掉入陷阱。","身體健康：相信醫生的專業經驗，不強求。","謀事創業：多事之秋，不宜再增加困擾。","求財問福：守得住便是福。","姻緣感情：還有選擇。","考試升遷：還要用心。","居家環境：住得不安穩，何必戀棧。","尋找失物：放棄，找不到。","官司訴訟：據理力爭，無礙。","生男育女：先去看醫生，不可大意。"],
+["近期運勢：時運不暢，保守為宜。","身體健康：病情起伏，用心藥治療，無憂。","謀事創業：穩紮穩打，不貪進。","求財問福：先求安定。","姻緣感情：兩情相悅也要考慮家人意見。","考試升遷：再用心，可得。","居家環境：只求住得平順。","尋找失物：可得。","官司訴訟：雙方都有意找台階下，可舒緩。","生男育女：先去看醫生。"],
+["近期運勢：進退兩難，宜改變觀念幫助他人。","身體健康：雖病因多端，但醫生技術高明，無憂。","謀事創業：獲得支持，目標看遠，事有可為。","求財問福：財神爺難商量。","姻緣感情：水到渠成，不急。","考試升遷：要有信心。","居家環境：不必懷疑，漸漸順暢。","尋找失物：可以找到。","官司訴訟：有理也說不清，嘆氣。","生男育女：先去看醫生。"],
+["近期運勢：展現實力的好時機。","身體健康：相信醫生的專業，無憂。","謀事創業：不要自找麻煩。","求財問福：有求必應，須妥善運用。","姻緣感情：審慎選擇真心愛你的人。","考試升遷：得意。","居家環境：適合居住，有發展潛能。","尋找失物：可以找到。","官司訴訟：荒廢時日無意義，宜及早罷手。","生男育女：必有佳音。"],
+["近期運勢：謹慎行事可保福氣。","身體健康：藥效不彰，換醫生，切勿拖延。","謀事創業：好事多磨，經得起考驗才有表現。","求財問福：節制謹守，不強求。","姻緣感情：意見分歧，不容易溝通。","考試升遷：盡心力即可。","居家環境：只求日子平靜。","尋找失物：難找。","官司訴訟：意氣用事不值得，罷手。","生男育女：如願。"],
+["近期運勢：人到無求品自高，凡事放下。","身體健康：病情多變化，多加留意。","謀事創業：賺不到錢又傷精神。","求財問福：勤儉自持，有錢也留不住。","姻緣感情：有阻礙，多溝通，夢可圓。","考試升遷：隨緣。","居家環境：不是發展的好地方，搬遷為宜。","尋找失物：枉費精神。","官司訴訟：佔不了便宜反傷神。","生男育女：先去看醫生。"],
+["近期運勢：日子難熬，宜奮力克服障礙。","身體健康：藥效不彰，求神保佑。","謀事創業：自己能力有限，托人之福。","求財問福：求平穩再謀發展。","姻緣感情：暗濤洶湧待磨合。","考試升遷：還要努力。","居家環境：一分勞力一分收穫，不要懷疑。","尋找失物：找不到。","官司訴訟：一來一往各有堅持，還有得磨。","生男育女：先去看醫生。"],
+["近期運勢：用心費力夢難圓。","身體健康：藥不見效換醫生，再仔細檢查病因。","謀事創業：大費周章卻看不到實際效益。","求財問福：財神爺留不住。","姻緣感情：三心兩意錯失機緣。","考試升遷：再努力，有希望。","居家環境：只能辛勞求安。","尋找失物：難找。","官司訴訟：把握機會托人化解。","生男育女：先去看醫生。"],
+["近期運勢：獲得肯定，可喜。","身體健康：藥效不彰，換醫生再檢查病因。","謀事創業：事易成而難守。","求財問福：辛勤過日，強求反惹事端。","姻緣感情：意見相左事難成。","考試升遷：再努力。","居家環境：此處多困擾，難得發展。","尋找失物：找不到。","官司訴訟：意氣用事，損財耗時。","生男育女：去看醫生，宜謹慎。"],
+["近期運勢：花錢過日。","身體健康：心情放開無大礙。","謀事創業：多一事不如少一事。","求財問福：理財不當，後果堪憂。","姻緣感情：放下身段事和諧。","考試升遷：不負所望。","居家環境：住得平安。","尋找失物：難找。","官司訴訟：不欺心，到此收場。","生男育女：如願以償。"],
+["近期運勢：力不從心，窮於應付。","身體健康：病情難纏，換醫生診察。","謀事創業：獲得讚賞，容易成事。","求財問福：但求守成，不宜貪圖。","姻緣感情：有負一片真情。","考試升遷：再用心，等機會。","居家環境：清靜平穩，不用多疑。","尋找失物：找不到。","官司訴訟：沒有勝算，不宜再拖。","生男育女：如願。"],
+["近期運勢：不辭勞苦只求精神上的滿足。","身體健康：相信醫生的專業，無大礙。","謀事創業：獲得助力，分享成果。","求財問福：漸入佳境。","姻緣感情：把握機會，趁早決定不要拖。","考試升遷：只差臨門一腳，多用心。","居家環境：住得安穩。","尋找失物：找得到。","官司訴訟：得理收場。","生男育女：如願。"],
+["近期運勢：仰賴外來幫助，尚稱平穩。","身體健康：醫生值得信任，無憂。","謀事創業：得助力，事易成，收益緩。","求財問福：財神爺過門不入，奈何。","姻緣感情：緣薄。","考試升遷：還要多用心。","居家環境：適合居家。","尋找失物：找不到。","官司訴訟：即時罷手，釋出善意。","生男育女：子嗣有望。"],
+["近期運勢：在家日日好，出外朝朝難。","身體健康：病去如抽絲，慢慢調養。","謀事創業：獲得認同，有成就。","求財問福：但求清靜過日。","姻緣感情：受阻礙，事難成。","考試升遷：再用功，不宜心存僥倖。","居家環境：漸漸好轉。","尋找失物：找不到。","官司訴訟：把握機會下樓梯。","生男育女：如所願。"],
+["近期運勢：勤儉過日。","身體健康：病情反覆多端，疏忽不得。","謀事創業：深入瞭解內情，才可付諸行動。","求財問福：積小流成江海，慢慢來。","姻緣感情：個性不同難溝通。","考試升遷：運氣不佳，成績不如理想。","居家環境：發展有限，換環境為宜。","尋找失物：有耐心，可找到。","官司訴訟：糾纏不清，討不到便宜又耗時間。","生男育女：如願。"],
+["近期運勢：運勢不暢，事事謹慎。","身體健康：藥效不彰，求神明保佑。","謀事創業：只換得身心疲憊。","求財問福：先求平順再謀發展。","姻緣感情：錯失先機難溝通。","考試升遷：用心不專難如意。","居家環境：事事煩心，換新環境為宜。","尋找失物：枉費精神。","官司訴訟：不吃眼前虧，趕緊收網。","生男育女：可喜。"],
+["近期運勢：忍受煎熬，等待機緣。","身體健康：相信醫生的專業醫術，無憂。","謀事創業：獲得認同，有可為。","求財問福：不勉強。","姻緣感情：情意真，阻力大，留惆悵。","考試升遷：多用心，還有機會。","居家環境：一家祥和，有轉機。","尋找失物：難尋找。","官司訴訟：透過關係好解決。","生男育女：先去看醫生。"],
+["近期運勢：悠遊歲月。","身體健康：醫生高明，無憂。","謀事創業：創業容易賺錢難。","求財問福：平順。","姻緣感情：個性差異大，難商量。","考試升遷：盡心力就可以。","居家環境：和氣致祥，不要懷疑。","尋找失物：趕緊尋找，有機會尋回。","官司訴訟：短期內善了。","生男育女：如願。"],
+["近期運勢：悠然自在受肯定。","身體健康：無憂。","謀事創業：勞心勞力追求美滿人生。","求財問福：自有福報，不貪圖。","姻緣感情：婦因夫貴。","考試升遷：金榜題名。","居家環境：平穩可安居。","尋找失物：找得到也要不回來。","官司訴訟：有理得伸，不用擔憂。","生男育女：可喜。"]
+];
+const CN="〇一二三四五六七八九";
+const cn=n=>n<10?CN[n]:n<20?"十"+(n%10?CN[n%10]:""):CN[Math.floor(n/10)]+"十"+(n%10?CN[n%10]:"");
+const kv=s=>{const i=s.indexOf("：");return i<0?["",s]:[s.slice(0,i),s.slice(i+1)]};
+/* 籤詩解：有選問事類別時，把那一項標出來排第一（第一首寫「男女姻緣」，也算姻緣） */
+const sameCat=(a,b)=>a===b||(a.includes("姻緣")&&b.includes("姻緣"));
+const sjRows=rec=>{const rows=S[rec.n-1].map(kv);const i=rec.c?rows.findIndex(([k])=>sameCat(k,rec.c)):-1;
+  if(i<0)return rows.map(([k,v])=>[k,v,false]);const[hit]=rows.splice(i,1);return[[hit[0],hit[1],true],...rows.map(([k,v])=>[k,v,false])]};
+const TTS="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SITE="https://elegant-lolly-429821.netlify.app/";
+/* 【12/15】使用次數（只記「打開」「抽籤」的次數，不記任何個人資料），給手機桌面小工具看 */
+const qtPing=k=>{try{fetch("https://hoops-premium.etet7575.workers.dev/qt?k="+k,{method:"POST",mode:"cors",keepalive:true}).catch(()=>{})}catch(e){}};
+qtPing("open");
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const pad=n=>String(n).padStart(2,"0");
+const fmtDate=t=>{const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const fmtShort=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+let tT=0;const toast=s=>{const t=$("toast");t.textContent=s;t.classList.add("on");clearTimeout(tT);tT=setTimeout(()=>t.classList.remove("on"),2600)};
+const inFrame=(()=>{try{return window.top!==window.self}catch(e){return true}})();
+let DLNS=null;function initDL(){try{const c=window.claude;if(c&&typeof c.use==="function"){c.use("downloads").then(d=>{DLNS=d||null}).catch(()=>{});return true}}catch(e){}return false}
+if(inFrame&&!initDL())addEventListener("load",initDL,{once:true});
+
+const pick=$("pick");pick.style.opacity=0;
+/* 玉二聖母點頭：播一次就拿掉 nod，下次抽籤可以再播 */
+const gd=document.querySelector(".goddess");
+const nod=()=>{if(!gd)return;gd.classList.remove("nod");void gd.offsetWidth;gd.classList.add("nod")};
+if(gd)gd.addEventListener("animationend",()=>gd.classList.remove("nod"));
+const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};
+
+/* 竹頭筊：flat 圖尖端朝左、round 圖尖端朝右；左右兩個都讓尖端朝外 */
+const drawJ=(el,flat,isLeft)=>{el.src=flat?"img/flat.webp":"img/round.webp";const mir=isLeft?!flat:flat;el.style.transform=mir?"scaleX(-1)":"none"};
+drawJ($("j1"),true,true);drawJ($("j2"),false,false);
+
+/* 音效：用 Web Audio 合成，不需要音檔 */
+let AC=null,NB=null,sndOn=LS.get("yu2_snd","1")!=="0";
+const ac=()=>{try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}if(AC.state==="suspended")AC.resume();return AC}catch(e){return null}};
+addEventListener("pointerdown",()=>{if(sndOn)ac()},{passive:true});
+const hit=(t,f,dur,g,q)=>{const c=AC,s=c.createBufferSource();s.buffer=NB;const bp=c.createBiquadFilter();bp.type="bandpass";bp.frequency.value=f;bp.Q.value=q;const gn=c.createGain();gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(bp);bp.connect(gn);gn.connect(c.destination);s.start(t,Math.random()*.8,dur+.03)};
+const tone=(t,f,dur,g,type)=>{const c=AC,o=c.createOscillator();o.type=type||"sine";o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.82,t+dur);const gn=c.createGain();gn.gain.setValueAtTime(g,t);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(gn);gn.connect(c.destination);o.start(t);o.stop(t+dur+.02)};
+const sfx={
+  rattle(ms){if(!sndOn||!ac())return;try{const t0=AC.currentTime+.02,n=Math.round(ms/38);for(let i=0;i<n;i++){const t=t0+i*ms/1000/n+Math.random()*.015;hit(t,1700+Math.random()*2300,.025+Math.random()*.03,.16+Math.random()*.2,7);if(i%4===0)tone(t,300+Math.random()*140,.06,.09,"triangle")}}catch(e){}},
+  draw(){if(!sndOn||!ac())return;try{const t=AC.currentTime+.02;hit(t,2600,.05,.32,5);tone(t+.02,700,.14,.12,"triangle")}catch(e){}},
+  jiao(){if(!sndOn||!ac())return;try{const t0=AC.currentTime+.56;[0,.07].forEach(k=>[[0,.55],[.13,.22],[.21,.09]].forEach(([dt,g])=>{hit(t0+k+dt,950,.09,g,3);tone(t0+k+dt,540,.1,g*.45,"triangle")}))}catch(e){}}
+};
+const sb=$("snd");
+const sndLabel=()=>{sb.textContent=sndOn?"音效：開":"音效：關";sb.setAttribute("aria-pressed",String(sndOn))};sndLabel();
+sb.onclick=()=>{sndOn=!sndOn;LS.set("yu2_snd",sndOn?"1":"0");sndLabel();if(sndOn)sfx.draw()};
+/* 大字：長輩看得清楚，手機會記住 */
+const bb=$("bigb");let big=LS.get("yu2_big","0")==="1";
+const bigLabel=()=>{document.documentElement.classList.toggle("big",big);bb.textContent=big?"大字：開":"大字：關";bb.setAttribute("aria-pressed",String(big))};bigLabel();
+bb.onclick=()=>{big=!big;LS.set("yu2_big",big?"1":"0");bigLabel()};
+
+/* 搖手機抽籤：只在出現「搖籤／重搖」按鈕時有效 */
+let armed=false,motionOn=false,motionSeen=false,spikes=[],lastShake=0;
+const onMotion=e=>{const a=e.accelerationIncludingGravity;if(!a||a.x==null)return;motionSeen=true;if(!armed||busy)return;
+  const m=Math.hypot(a.x,a.y,a.z),now=performance.now();
+  if(Math.abs(m-9.81)>12){spikes=spikes.filter(t=>now-t<900);spikes.push(now);if(spikes.length>=3&&now-lastShake>2000){lastShake=now;spikes=[];shake()}}};
+const startMotion=()=>{if(motionOn)return;motionOn=true;addEventListener("devicemotion",onMotion)};
+const needPerm=typeof DeviceMotionEvent!=="undefined"&&typeof DeviceMotionEvent.requestPermission==="function";
+startMotion();
+const shakeHint=()=>motionSeen?"，也可以直接搖一搖手機":"";
+function enableMotion(){
+  DeviceMotionEvent.requestPermission().then(s=>{
+    if(s==="granted"){motionSeen=true;toast("已開啟：直接搖一搖手機就能抽籤");setBtns(lastBtns.filter(it=>!(Array.isArray(it)&&it[1]===enableMotion)))}
+    else toast("沒有取得權限，請按「搖籤」");
+  }).catch(()=>toast("這個瀏覽器不能搖手機抽籤，請按「搖籤」"));
+}
+const shakeBtns=(label,extra)=>{const a=[[label||"搖籤",shake]];if(needPerm&&!motionSeen)a.push(["開啟搖手機抽籤",enableMotion,"sub"]);return a.concat(extra||[])};
+
+let cur=0,busy=false,cnt=0,done=false,lastBtns=[];const used=new Set();
+const stage=$("stage"),msg=$("msg"),btns=$("btns");
+const setMsg=(b,s)=>{msg.innerHTML=`<b>${esc(b)}</b><span>${esc(s||"")}</span>`};
+const setBtns=a=>{lastBtns=a;armed=a.some(it=>Array.isArray(it)&&it[1]===shake);btns.innerHTML="";a.forEach(it=>{if(typeof it==="string"){const s=document.createElement("span");s.className="or";s.textContent=it;btns.appendChild(s);return}const[t,f,c]=it;const b=document.createElement("button");b.type="button";b.className=c||"main";b.textContent=t;b.onclick=()=>{if(!busy)f()};btns.appendChild(b)})};
+const toss=()=>{const a=rnd(2),b=rnd(2);stage.classList.add("jmode");stage.classList.remove("toss");void stage.offsetWidth;stage.classList.add("toss");drawJ($("j1"),!!a,true);drawJ($("j2"),!!b,false);sfx.jiao();return a!==b?"聖":a?"笑":"陰"};
+const RES={聖:"聖筊",笑:"笑筊",陰:"陰筊"};
+const usedNote=()=>used.size>1?`（這次已抽過 ${used.size} 支，不會重複）`:"";
+
+/* 稟告：記下求籤人與所問之事（可不填） */
+const ask=$("ask"),who=$("who"),what=$("what"),askSum=$("askSum"),pray=$("pray"),prayt=$("prayt");
+who.value=LS.get("yu2_who","");
+let cat="";
+const chipBtns=[...ask.querySelectorAll(".chips button")];
+const setCat=c=>{cat=c;chipBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.textContent===c)))};
+const prayText=()=>{const w=who.value.trim(),q=what.value.trim(),ph=t=>`<span class="ph">（${t}）</span>`;
+  prayt.innerHTML=`<h4>一、請示可不可以求籤</h4><p>玉二聖母在上，弟子${w?esc(w):ph("姓名")}，${ph("出生年月日")}生，住在${ph("住址")}。今日誠心向聖母請示：${q?esc(q):ph("所問之事")}。懇請聖母慈悲指點，若允許弟子求籤，請賜聖筊。</p><h4>二、抽到籤後確認</h4><p>請問聖母，這支籤是要給弟子的嗎？是的話，請賜聖筊。</p><h4>三、領籤詩後謝恩</h4><p>感謝玉二聖母慈悲指點。</p><p class="tip">括號裡換成自己的資料照著說就好，誠心最重要，不用一字不差。</p>`};
+const askLabel=()=>{const w=who.value.trim(),q=what.value.trim(),c=cat&&cat!==q?`（${cat}）`:"";
+  askSum.textContent=w&&q?`求籤人：${w}・所問：${q}${c}`:w?`求籤人：${w}（點此填寫所問之事）`:q?`所問：${q}${c}（點此填寫求籤人）`:"記下求籤人與所問之事（可不填）";prayText()};
+who.addEventListener("input",()=>{LS.set("yu2_who",who.value.trim());askLabel()});
+what.addEventListener("input",askLabel);
+chipBtns.forEach(b=>b.onclick=()=>{const c=b.textContent,q=what.value.trim();
+  if(cat===c){setCat("");if(q===c)what.value=""}else{if(!q||q===cat)what.value=c;setCat(c)}askLabel()});
+const setAsk=v=>{ask.hidden=!v;pray.hidden=!v};
+askLabel();
+
+/* 開始一次新的求籤：清空本次抽過的籤 */
+function start(){
+  used.clear();cnt=0;
+  if(TTS)stopSpeak();
+  if(done){what.value="";setCat("");askLabel();done=false}
+  setAsk(true);
+  $("slip").classList.remove("show");stage.classList.remove("jmode");pick.style.opacity=0;pick.classList.remove("up");
+  setMsg("誠心稟告","向聖母稟告姓名、生日、住址與所問之事");
+  setBtns([["線上請示擲筊",askToss],"或",["實體筊已得聖筊",allowShake,"sub"]]);
+}
+/* 請示可否求籤 */
+function askToss(){
+  busy=true;const r=toss();setTimeout(()=>{busy=false;
+    if(r==="聖"){setMsg("聖筊！","聖母應允，可以求籤"+shakeHint());setBtns(shakeBtns())}
+    else if(r==="笑"){setMsg("笑筊","問題還沒說清楚，請再向聖母稟告一次");setBtns([["再線上請示",askToss],"或",["實體筊已得聖筊",allowShake,"sub"]])}
+    else{setMsg("陰筊","時機未到，建議改天再求；也可以再誠心稟告後請示");setBtns([["再線上請示",askToss],"或",["實體筊已得聖筊",allowShake,"sub"]])}
+  },700);
+}
+function allowShake(){
+  stage.classList.remove("jmode");
+  setMsg("聖母應允","可以開始求籤"+shakeHint()+"；按錯了可以按「返回」");setBtns(shakeBtns("搖籤",[["返回",start,"sub"]]));
+}
+function shake(){
+  if(busy)return;
+  qtPing("draw");
+  busy=true;armed=false;cnt=0;setAsk(false);$("slip").classList.remove("show");stage.classList.remove("jmode");pick.style.opacity=0;pick.classList.remove("up");
+  const t=$("tube");t.classList.add("shake");setMsg("搖動中…","");sfx.rattle(1400);
+  setTimeout(()=>{t.classList.remove("shake");
+    if(used.size>=66)used.clear();
+    const left=[];for(let i=1;i<=66;i++)if(!used.has(i))left.push(i);
+    cur=left[rnd(left.length)];used.add(cur);
+    pick.style.opacity=1;pick.classList.add("up");nod();sfx.draw();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
+    busy=false;afterPick()},1400);
+}
+/* 確認籤號：連續三聖筊才能領籤詩 */
+const confirmBtns=()=>{
+  const a=[[cnt?"繼續線上擲筊":"線上擲筊",vtoss],"或",["實體筊：聖筊",physSheng,"sub"],["實體筊：不是聖筊",physNo,"sub"]];
+  if(cnt)a.push(["上一步",undoSheng,"sub"]);
+  setBtns(a);
+};
+function afterPick(){
+  cnt=0;
+  setMsg(`第${cn(cur)}籤`,"請向聖母擲筊確認，需連續三個聖筊"+usedNote());
+  confirmBtns();
+}
+function progress(){
+  if(cnt>=3){setMsg(`三聖筊！第${cn(cur)}籤`,"聖母允准，請領籤詩");setBtns([["領籤詩",show],["上一步",undoSheng,"sub"]]);return}
+  setMsg(`第${cn(cur)}籤・第${cnt}個聖筊`,`還需 ${3-cnt} 個聖筊`);confirmBtns();
+}
+function physSheng(){stage.classList.remove("jmode");cnt++;progress()}
+function physNo(){const p=cnt;cnt=0;setMsg(`第${cn(cur)}籤・不是聖筊`,"不是這支，請重搖"+shakeHint());setBtns(shakeBtns("重搖",[["上一步",()=>{cnt=p;cnt?progress():afterPick()},"sub"]]))}
+function undoSheng(){if(cnt>0)cnt--;cnt?progress():afterPick()}
+function vtoss(){
+  busy=true;const r=toss();setTimeout(()=>{busy=false;
+    if(r==="聖"){cnt++;progress()}
+    else{cnt=0;setMsg(`第${cn(cur)}籤・${RES[r]}`,"不是這支，請重搖"+shakeHint());setBtns(shakeBtns("重搖"))}
+  },700);
+}
+
+/* 籤詩紙 */
+function slipHTML(rec){
+  const n=rec.n,d=D[n-1];
+  const info=rec.t?`<div class="who">${[rec.w&&`求籤人：${esc(rec.w)}`,rec.q&&`所問之事：${esc(rec.q)}`].filter(Boolean).join("　")}${rec.w||rec.q?"<br>":""}${esc(fmtDate(rec.t))}</div>`:"";
+  return `<div class="hd"><span class="no">第${cn(n)}籤</span><span class="gr">${esc(d[0])}</span></div>
+  <div class="pw"><div class="poem">${d.slice(1).map(l=>`<div>${esc(l)}</div>`).join("")}</div><div class="seal" aria-label="玉二聖母印"><span>玉二聖母</span></div></div>
+  <div class="jie"><b>籤詩解</b><dl class="sj">${sjRows(rec).map(([k,v,hit])=>`<div${hit?' class="hit"':""}><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>
+  ${info}
+  <div class="foot">保生大帝平安籤・玉二聖母指點</div>
+  <div class="acts">${TTS?'<button type="button" class="sub" data-act="speak">唸給我聽</button>':""}<button type="button" class="sub" data-act="share">分享籤詩圖</button><button type="button" class="sub" data-act="copy">複製文字</button></div>`;
+}
+function renderSlip(el,rec){if(TTS)stopSpeak();el.innerHTML=slipHTML(rec);el._rec=rec;el.classList.add("show");prepImg(rec).catch(()=>{})}
+function show(){
+  done=true;
+  const rec={n:cur,t:Date.now(),w:who.value.trim(),q:what.value.trim(),c:cat};
+  const s=$("slip");renderSlip(s,rec);
+  setMsg(`第${cn(cur)}籤`,"領籤後請向聖母謝恩");
+  setBtns([["再求一籤",start]]);
+  const see=gd&&inView(gd);nod();
+  setTimeout(()=>{if(s.classList.contains("show"))s.scrollIntoView({behavior:"smooth",block:"start"})},see?2200:0);
+  saveRec(rec);renderHist();
+}
+
+/* 分享：籤詩文字 */
+const slipText=rec=>{const n=rec.n,d=D[n-1];
+  const info=rec.t?[[rec.w&&`求籤人：${rec.w}`,rec.q&&`所問：${rec.q}`,fmtDate(rec.t)].filter(Boolean).join("｜")]:[];
+  return ["【玉二聖母線上籤筒】",`第${cn(n)}籤・${d[0]}`,`${d[1]}，${d[2]}；`,`${d[3]}，${d[4]}。`,"【籤詩解】",...sjRows(rec).map(([k,v,hit])=>(hit?"★":"")+k+"："+v),...info,SITE].join("\n")};
+async function copyText(rec){const t=slipText(rec);try{await navigator.clipboard.writeText(t);toast("已複製籤詩文字，可以貼到 LINE")}catch(e){showModal({text:t})}}
+
+/* 分享：籤詩圖（畫在 canvas 上） */
+const rr=(c,X,Y,w,h,r)=>{c.beginPath();if(c.roundRect)c.roundRect(X,Y,w,h,r);else{c.moveTo(X+r,Y);c.arcTo(X+w,Y,X+w,Y+h,r);c.arcTo(X+w,Y+h,X,Y+h,r);c.arcTo(X,Y+h,X,Y,r);c.arcTo(X,Y,X+w,Y,r);c.closePath()}};
+const wrap=(c,text,maxW,firstMax)=>{const out=[];let line="",lim=firstMax||maxW;for(const ch of text){const t=line+ch;if(line&&c.measureText(t).width>lim&&!"，。、；：）」".includes(ch)){out.push(line);line=ch;lim=maxW}else line=t}if(line)out.push(line);return out};
+const sealDraw=(c,cx,cy,s,FF)=>{c.save();c.translate(cx,cy);c.rotate(-8*Math.PI/180);c.globalAlpha=.9;c.strokeStyle="#c42a1f";c.lineWidth=s*.055;rr(c,-s/2,-s/2,s,s,s*.07);c.stroke();c.lineWidth=s*.018;rr(c,-s*.4,-s*.4,s*.8,s*.8,s*.04);c.stroke();c.fillStyle="#c42a1f";c.font=`900 ${Math.round(s*.33)}px ${FF}`;c.textAlign="center";c.textBaseline="middle";[["玉",.19,-.18],["二",.19,.2],["聖",-.19,-.18],["母",-.19,.2]].forEach(([ch,dx,dy])=>c.fillText(ch,dx*s,dy*s));c.restore()};
+const loadImg=src=>new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+const imgCache=new Map(),imgDone=new Map();
+function prepImg(rec){const k=JSON.stringify(rec);if(!imgCache.has(k))imgCache.set(k,makeImg(rec).then(b=>{imgDone.set(k,b);return b}).catch(e=>{imgCache.delete(k);throw e}));return imgCache.get(k)}
+async function makeImg(rec){
+  const n=rec.n,d=D[n-1],FF='"Noto Serif TC","Songti TC","PMingLiU",serif';
+  const all="玉二聖母線上求籤筒保生大帝平安指點第字卦用解詩人所問之事年月日"+cn(n)+d.join("")+S[n-1].join("")+(rec.w||"")+(rec.q||"")+"0123456789：:・、。，；（）　";
+  try{await Promise.all(["900","700","500"].map(w=>document.fonts.load(`${w} 40px "Noto Serif TC"`,all)))}catch(e){}
+  const cai=await loadImg("img/cai.webp").catch(()=>null);
+  const W=1080,RED="#a8201a",BRN="#6a5040",INK="#2b1a12";
+  const m=document.createElement("canvas").getContext("2d");
+  const F=(c,w,s)=>{c.font=`${w} ${s}px ${FF}`};
+  const ops=[];const op=f=>ops.push(f);
+  const bh=cai?Math.round(W*cai.height/cai.width):0;
+  const px=56,pw=W-px*2,ix=px+50,iw=pw-100,top=bh+36;
+  let y=top+56;
+  const y0=y;
+  op(c=>{F(c,900,86);c.fillStyle=RED;c.textAlign="left";c.fillText(`第${cn(n)}籤`,ix,y0+80)});
+  F(m,700,46);const gw=m.measureText(d[0]).width;
+  op(c=>{F(c,700,46);c.lineWidth=3;c.strokeStyle=RED;rr(c,ix+iw-gw-40,y0+22,gw+40,70,10);c.stroke();c.fillStyle=RED;c.textAlign="center";c.fillText(d[0],ix+iw-gw/2-20,y0+73)});
+  y+=110;const yl=y;op(c=>{c.fillStyle=RED;c.fillRect(ix,yl,iw,4)});
+  y+=44;
+  const yp=y,step=82,C=W/2;
+  op(c=>{F(c,700,68);c.fillStyle=INK;c.textAlign="center";c.textBaseline="middle";
+    d.slice(1).forEach((line,i)=>{const cx=C+180-i*120;[...line].forEach((ch,k)=>c.fillText(ch,cx,yp+k*step+step/2))});
+    sealDraw(c,C-350,yp+7*step-95,150,FF)});
+  y+=7*step+34;
+  const yd=y;op(c=>{c.setLineDash([12,9]);c.strokeStyle=RED;c.lineWidth=2;c.beginPath();c.moveTo(ix,yd);c.lineTo(ix+iw,yd);c.stroke()});
+  y+=30;
+  const yt=y;op(c=>{c.textAlign="left";F(c,900,42);c.fillStyle=RED;c.fillText("籤詩解",ix,yt+44)});
+  y+=66;
+  F(m,700,38);const kw=m.measureText("近期運勢").width+26;
+  const sr=sjRows(rec).map(([k,v,hit])=>{F(m,hit?700:500,38);return[k,wrap(m,v,iw-kw),hit]});
+  const rh=([,ls,hit])=>ls.length*52+(hit?24:8);
+  const ys=y;op(c=>{let yy=ys;c.textAlign="left";sr.forEach(r=>{const[k,ls,hit]=r,o=hit?8:0;if(hit){c.fillStyle="rgba(168,32,26,.12)";rr(c,ix-16,yy,iw+32,ls.length*52+16,12);c.fill()}F(c,700,38);c.fillStyle=RED;c.fillText(k,ix,yy+o+40);F(c,hit?700:500,38);c.fillStyle=INK;ls.forEach((l,j)=>c.fillText(l,ix+kw,yy+o+40+j*52));yy+=rh(r)})});
+  y+=sr.reduce((a,r)=>a+rh(r),0)+12;
+  if(rec.t){
+    const parts=[rec.w&&`求籤人：${rec.w}`,rec.q&&`所問之事：${rec.q}`].filter(Boolean);
+    F(m,500,36);const wl=parts.length?wrap(m,parts.join("　"),iw):[];wl.push(fmtDate(rec.t));
+    const yw=y;op(c=>{c.setLineDash([12,9]);c.strokeStyle="#c9a77a";c.lineWidth=2;c.beginPath();c.moveTo(ix,yw);c.lineTo(ix+iw,yw);c.stroke();F(c,500,36);c.fillStyle=BRN;c.textAlign="center";wl.forEach((l,i)=>c.fillText(l,W/2,yw+56+i*54))});
+    y+=wl.length*54+30;
+  }
+  const yf=y;op(c=>{F(c,500,34);c.fillStyle=BRN;c.textAlign="center";c.fillText("保生大帝平安籤・玉二聖母指點",W/2,yf+40)});
+  y+=74;
+  const bottom=y,H=bottom+110;
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d");
+  const g=c.createRadialGradient(W/2,H*.35,50,W/2,H*.4,H*.8);g.addColorStop(0,"#c0301f");g.addColorStop(1,"#6e0e0c");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle="#d6a23e";rr(c,px-16,top-16,pw+32,bottom-top+32,14);c.fill();
+  c.fillStyle="#fff7e0";rr(c,px-11,top-11,pw+22,bottom-top+22,11);c.fill();
+  c.lineWidth=7;c.strokeStyle=RED;rr(c,px,top,pw,bottom-top,6);c.stroke();
+  if(cai){c.drawImage(cai,0,0,W,bh);c.save();F(c,900,Math.round(W*.049));c.fillStyle="#ffd98a";c.textAlign="center";c.textBaseline="middle";c.shadowColor="#6d1410";c.shadowOffsetY=3;c.fillText("玉二聖母",W*(.379+.257/2),bh*(.246+.281/2));c.restore()}
+  ops.forEach(f=>{c.save();c.textBaseline="alphabetic";f(c);c.restore()});
+  F(c,500,30);c.fillStyle="#ffd98a";c.textAlign="center";c.textBaseline="alphabetic";c.fillText("線上求籤　"+SITE.replace(/^https:\/\//,"").replace(/\/$/,""),W/2,H-42);
+  return new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error("toBlob")),"image/jpeg",.92));
+}
+function doShare(rec,blob){
+  const name=`玉二聖母籤詩_第${rec.n}籤.jpg`;let file=null;try{file=new File([blob],name,{type:"image/jpeg"})}catch(e){}
+  if(file&&navigator.share&&navigator.canShare){let ok=false;try{ok=navigator.canShare({files:[file]})}catch(e){}
+    if(ok){navigator.share({files:[file],title:"玉二聖母籤詩",text:`玉二聖母線上籤筒・第${cn(rec.n)}籤`}).catch(e=>{if(!e||e.name!=="AbortError")showModal({url:URL.createObjectURL(blob),name,blob})});return}}
+  showModal({url:URL.createObjectURL(blob),name,blob});
+}
+function shareImg(rec,btn){
+  const blob=imgDone.get(JSON.stringify(rec));
+  if(blob)return doShare(rec,blob);
+  const t=btn.textContent;btn.textContent="製作中…";btn.disabled=true;
+  prepImg(rec).then(b=>{btn.textContent=t;btn.disabled=false;doShare(rec,b)}).catch(()=>{btn.textContent=t;btn.disabled=false;toast("圖片製作失敗，請改用「複製文字」")});
+}
+function showModal({url,name,text,blob}){
+  const md=$("modal"),im=$("mimg"),ta=$("mtext"),dl=$("mdl"),tip=$("mtip");
+  if(url){im.src=url;im.hidden=false;ta.hidden=true;const canDL=!inFrame||!!DLNS;tip.textContent=canDL?"按「儲存圖片」或長按圖片存下來，再傳到 LINE 或存進相簿。":"長按圖片就可以儲存，再傳到 LINE 或存進相簿。";dl.hidden=!canDL;dl.href=url;dl.download=name||"籤詩.jpg";md._blob=blob;md._name=name||"籤詩.jpg"}
+  else{im.hidden=true;ta.hidden=false;ta.value=text;tip.textContent="自動複製沒有成功，請長按上面的文字全選後複製。";dl.hidden=true}
+  md.hidden=false;if(!url){ta.focus();ta.select()}
+}
+$("mclose").onclick=()=>{$("modal").hidden=true};
+$("mdl").addEventListener("click",e=>{if(!inFrame)return;e.preventDefault();const md=$("modal"),b=md._blob;if(!DLNS||!b)return;
+  DLNS.save({filename:md._name,data:b}).catch(err=>{const c=err&&err.code;if(c==="declined")return;if(c==="rate_limited"){toast("請稍等一下再按一次");return}
+    $("mdl").hidden=true;toast(c==="host_unavailable"?"這裡無法存檔，請長按圖片，或用瀏覽器開啟網頁":"這裡無法下載，請長按圖片儲存")})});
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")$("modal").hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").hidden=true});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const el=b.closest(".slip");const rec=el&&el._rec;if(!rec)return;const a=b.dataset.act;if(a==="copy")copyText(rec);else if(a==="speak")speak(rec,b);else shareImg(rec,b)});
+
+/* 唸給我聽：用手機內建語音（國語）唸籤詩和所問的那一項 */
+let speakBtn=null;
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(speakBtn){speakBtn.textContent="唸給我聽";speakBtn=null}}
+function speak(rec,btn){
+  if(speakBtn===btn){stopSpeak();return}
+  stopSpeak();
+  const d=D[rec.n-1],rows=sjRows(rec),hit=rows.find(r=>r[2]);
+  const t=`第${cn(rec.n)}籤，${d[0]}。${d.slice(1).join("，")}。`+(hit?`您問的${hit[0]}：${hit[1]}`:`近期運勢：${rows[0][1]}`);
+  const u=new SpeechSynthesisUtterance(t);
+  let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){}
+  const v=vs.find(x=>/zh[-_]TW/i.test(x.lang))||vs.find(x=>/^zh/i.test(x.lang)&&!/HK|yue/i.test(x.lang))||null;
+  if(v)u.voice=v;u.lang=v?v.lang:"zh-TW";u.rate=.85;
+  u.onend=u.onerror=()=>{if(speakBtn===btn)stopSpeak()};
+  speakBtn=btn;btn.textContent="停止";
+  try{speechSynthesis.speak(u)}catch(e){stopSpeak();toast("這支手機不能唸出來")}
+}
+
+/* 求籤紀錄（只存在本機） */
+const HK="yu2_hist";
+const getHist=()=>{try{return JSON.parse(localStorage.getItem(HK)||"[]").map(r=>Array.isArray(r)?{n:r[0],ts:r[1]}:r).filter(r=>r&&r.n>=1&&r.n<=66)}catch(e){return[]}};
+const saveRec=rec=>{try{const h=getHist();h.unshift(rec);localStorage.setItem(HK,JSON.stringify(h.slice(0,30)))}catch(e){}};
+function renderHist(){const h=getHist();$("hsec").hidden=!h.length;
+  $("hl").innerHTML=h.map((r,i)=>`<li><button type="button" data-h="${i}"><span class="hd2">${esc(r.t?fmtShort(r.t):(r.ts||""))}</span><span class="hq">${esc([r.w,r.q].filter(Boolean).join("・"))}</span><span class="hn">第${cn(r.n)}籤・${esc(D[r.n-1][0])}</span></button></li>`).join("")}
+$("hl").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;const r=getHist()[+b.dataset.h];if(!r)return;
+  const rec=r.t?{n:r.n,t:r.t,w:r.w||"",q:r.q||"",c:r.c||""}:{n:r.n};const s=$("slip2");renderSlip(s,rec);$("sel").value=String(r.n);s.scrollIntoView({behavior:"smooth",block:"start"})});
+const hc=$("hclr");let armClr=false;
+hc.onclick=()=>{if(!armClr){armClr=true;hc.textContent="再按一次確定清除";setTimeout(()=>{armClr=false;hc.textContent="清除紀錄"},3000);return}
+  try{localStorage.removeItem(HK)}catch(e){}armClr=false;hc.textContent="清除紀錄";renderHist();toast("紀錄已清除")};
+
+/* 總覽：下拉選單 */
+$("sel").insertAdjacentHTML("beforeend",D.map((d,i)=>`<option value="${i+1}">第${cn(i+1)}籤・${esc(d[1])}</option>`).join(""));
+$("sel").addEventListener("change",e=>{const s=$("slip2"),n=+e.target.value;if(!n){s.classList.remove("show");return}renderSlip(s,{n})});
+renderHist();start();
+}
+</script>
+</body>
+</html>
