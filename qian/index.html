@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>玉二聖母線上籤筒</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="theme-color" content="#8b1a1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -372,6 +375,7 @@ const SITE="https://elegant-lolly-429821.netlify.app/";
 /* 【12/15】使用次數（只記「打開」「抽籤」的次數，不記任何個人資料），給手機桌面小工具看 */
 const qtPing=k=>{try{fetch("https://hoops-premium.etet7575.workers.dev/qt?k="+k,{method:"POST",mode:"cors",keepalive:true}).catch(()=>{})}catch(e){}};
 qtPing("open");
+try{if("serviceWorker" in navigator&&location.hostname!=="allwin-design.github.io")navigator.serviceWorker.register("sw.js")}catch(e){}
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const pad=n=>String(n).padStart(2,"0");
 const fmtDate=t=>{const d=new Date(t);return `${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日 ${pad(d.getHours())}:${pad(d.getMinutes())}`};
