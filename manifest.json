@@ -1,7 +1,7 @@
 {
-  "name": "AI 籃球賽事預測",
-  "short_name": "籃球預測",
-  "description": "用整季資料重建球隊評分，算出每場比賽的勝率與分差分佈。僅供資訊參考及娛樂用途。",
+  "name": "運動賽事預測",
+  "short_name": "運動預測",
+  "description": "NBA、英超六強每場看好誰、勝率多少，賽後逐場對答案。僅供資訊參考及娛樂用途。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
