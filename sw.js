@@ -32,8 +32,10 @@
 //     （通知上的小圖示就是 icon-192），所以這次 CACHE 改名，讓每台裝置重新抓一次。
 //     代價是第一次開啟多下載一次 index.html 與幾張圖，只會發生這一次。
 //
+// v11（3.19）：圖示又換新（12/24），跟 v10 一樣把 CACHE 改名，讓每台裝置重抓一次。
+//
 // 判斷有沒有變是比對 ETag（GitHub Pages 會送），沒有就退而比對長度。
-const CACHE = "hoops-v5";
+const CACHE = "hoops-v6";
 // v4 把 index.html 與 offline.html 加進預快取。
 // index.html 進來不會回到 v1 的問題 —— 頁面那條走的是 stale-while-revalidate，
 // 預快取只是保證「第一次就離線」的人至少有東西可看，之後照樣每次背景更新。
