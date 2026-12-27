@@ -1,0 +1,23 @@
+# 運動賽事預測
+
+> 台灣人做的賽事預測網站與 App：NBA 每一場、英超六強有上場的每一場，比賽開打前公開機率，打完逐場對答案，猜錯的也全部保留。時間一律台灣時間。
+
+看好哪隊與機率每一場都免費；進階判斷（⭐ 首選、比分分布）新用戶免費試用 3 天。Android App 在 Google Play 搜尋「運動賽事預測」，iPhone 與電腦直接用網頁版。機率不是保證，僅供資訊參考及娛樂用途。
+
+## 主要頁面
+
+- [NBA 今日賽事預測](https://allwin-design.github.io/nba/today.html)：今天每一場的開打時間、看好哪隊與勝率
+- [NBA 明日賽事預測](https://allwin-design.github.io/nba/tomorrow.html)
+- [NBA 賽前分析](https://allwin-design.github.io/nba/game/)：每場的傷兵、休息天數、近況與交手
+- [NBA 30 隊賽程（台灣時間）](https://allwin-design.github.io/nba/team/)
+- [NBA 每日賽果對答案](https://allwin-design.github.io/nba/daily/)
+- [英超六強賽事預測](https://allwin-design.github.io/soccer/)：每場客隊贏、平手、主隊贏各幾成
+- [兵工廠 賽程 2026-27（台灣時間）、近況與賽前預測](https://allwin-design.github.io/soccer/team/arsenal.html)
+- [切爾西 賽程 2026-27（台灣時間）、近況與賽前預測](https://allwin-design.github.io/soccer/team/chelsea.html)
+- [利物浦 賽程 2026-27（台灣時間）、近況與賽前預測](https://allwin-design.github.io/soccer/team/liverpool.html)
+- [曼城 賽程 2026-27（台灣時間）、近況與賽前預測](https://allwin-design.github.io/soccer/team/manchester-city.html)
+- [曼聯 賽程 2026-27（台灣時間）、近況與賽前預測](https://allwin-design.github.io/soccer/team/manchester-united.html)
+- [熱刺 賽程 2026-27（台灣時間）、近況與賽前預測](https://allwin-design.github.io/soccer/team/tottenham.html)
+- [模型怎麼算、機率怎麼讀](https://allwin-design.github.io/guide.html)
+- [關於](https://allwin-design.github.io/about.html)
+- [網頁版 App](https://allwin-design.github.io/nba/)
