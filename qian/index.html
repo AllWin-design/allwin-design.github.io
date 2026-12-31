@@ -123,6 +123,22 @@ h2{font-size:24px;margin:34px 0 8px;color:var(--red2)}
   .btns{margin-top:6px}
   h2{margin-top:28px}
 }
+/* 單獨擲筊 */
+.jlink{text-align:center;margin:10px 0 0;font-size:15px}.jlink a{color:var(--red2);text-underline-offset:4px}
+.jb{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;margin:26px 0 0;scroll-margin-top:12px}
+.jb h2{margin:14px 0 4px;text-align:center}
+.jbn{margin:0 0 4px;font-size:15px;color:var(--mute);text-align:center;line-height:1.6}
+.jbpic{display:flex;gap:18px;align-items:center;justify-content:center;min-height:150px;margin:8px 0 4px}
+.jbq{display:grid;gap:4px;max-width:420px;margin:8px auto 0;color:var(--mute);font-size:15px}.jbq input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+html.big .jbq,html.big .jbn,html.big .jbt{font-size:18px}html.big .jbq input{font-size:19px}
+.jbt{margin:10px 0 0;text-align:center;font-size:15px;color:var(--mute);min-height:1.4em}
+/* 求籤／只擲筊 切換 */
+.mode{display:flex;max-width:360px;margin:8px auto 0;padding:4px;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:99px}
+.mode button{flex:1;min-height:44px;padding:0 10px;border-radius:99px;background:transparent;color:var(--red2);font-size:18px}
+.mode button[aria-selected=true]{background:var(--red);color:#fff6e3;box-shadow:0 2px 0 #6d1410}
+#jb{display:none}.jbm #jb{display:block;margin-top:10px}
+.jbm .pic,.jbm #msg,.jbm #ask,.jbm #pray,.jbm #btns,.jbm #slip{display:none!important}
+.jbm .stage{height:44px}
 /* 問事類別、稟告範例 */
 .chipnote{margin:0;font-size:14px;color:var(--mute)}
 .chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff6e3}
@@ -160,6 +176,7 @@ html.big h2{font-size:28px}
 </header>
 <main>
 <figure class="deity"><img class="goddess" src="img/yu2.webp" alt="玉二聖母" width="720" height="720"></figure>
+<div class="mode" role="tablist" aria-label="求籤或只擲筊"><button type="button" role="tab" id="mQ" aria-selected="true">求籤</button><button type="button" role="tab" id="mJ" aria-selected="false">只擲筊</button></div>
 
 <div class="stage" id="stage">
 <button type="button" class="snd" id="snd" aria-pressed="true">音效：開</button>
@@ -188,6 +205,19 @@ html.big h2{font-size:28px}
 
 <div class="slip" id="slip" aria-live="polite"></div>
 
+<section class="jb" id="jb">
+<h2>單獨擲筊</h2>
+<p class="jbn">人不在家也可以用。不抽籤，只請示一件事。先誠心稟告，把事情問成「是不是、可不可以」的問題，再擲筊。</p>
+<details class="ask pray"><summary>不知道怎麼稟告？看範例</summary>
+<div class="prayt"><p>玉二聖母在上，弟子<span class="ph">（姓名）</span>，<span class="ph">（出生年月日）</span>生，住在<span class="ph">（住址）</span>。弟子現在人在外面，不能到神桌前，誠心向聖母請示：<span class="ph">（所問之事）</span>。若是可以，請賜聖筊。</p><p class="tip">一次只問一件事。聖筊代表聖母應允；笑筊代表問題沒說清楚，或聖母笑而不答，可以換個問法再問；陰筊代表不宜、時機未到。</p></div>
+</details>
+<label class="jbq">所問之事（可不填，會記在紀錄裡）<input id="jbq" maxlength="30" placeholder="例如：明天去泡溫泉好不好" autocomplete="off"></label>
+<div class="jbpic" id="jbpic" role="img" aria-label="竹頭筊"><span class="jw"><img id="k1" alt=""></span><span class="jw"><img id="k2" alt=""></span></div>
+<div class="msg" id="jbmsg" aria-live="polite"><b>誠心稟告後擲筊</b><span>聖筊＝應允　笑筊＝再問清楚　陰筊＝不宜</span></div>
+<div class="btns"><button type="button" class="main" id="jbgo">擲筊</button><button type="button" class="sub" id="jbre">換一件事問</button></div>
+<p class="jbt" id="jbt"></p>
+</section>
+
 <details class="guide" id="guide">
 <summary><b>求籤步驟</b></summary>
 <ol>
@@ -206,11 +236,11 @@ html.big h2{font-size:28px}
 <div class="slip" id="slip2" aria-live="polite"></div>
 
 <section id="hsec" hidden>
-<h2>求籤紀錄</h2>
+<h2>求籤・擲筊紀錄</h2>
 <ul class="hl" id="hl"></ul>
-<p class="hnote">紀錄只存在這支手機的瀏覽器裡。<button type="button" class="linkbtn" id="hclr">清除紀錄</button></p>
+<p class="hnote">紀錄只存在這支手機裡；主畫面的 App 和瀏覽器打開的網頁，紀錄是分開的。<button type="button" class="linkbtn" id="hclr">清除紀錄</button></p>
 </section>
-<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。</p>
+<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。<br>版本 2026/12/31-2</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" hidden>
@@ -395,6 +425,7 @@ const inView=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<in
 /* 竹頭筊：flat 圖尖端朝左、round 圖尖端朝右；左右兩個都讓尖端朝外 */
 const drawJ=(el,flat,isLeft)=>{el.src=flat?"img/flat.webp":"img/round.webp";const mir=isLeft?!flat:flat;el.style.transform=mir?"scaleX(-1)":"none"};
 drawJ($("j1"),true,true);drawJ($("j2"),false,false);
+drawJ($("k1"),true,true);drawJ($("k2"),false,false);
 
 /* 音效：用 Web Audio 合成，不需要音檔 */
 let AC=null,NB=null,sndOn=LS.get("yu2_snd","1")!=="0";
@@ -439,6 +470,25 @@ const setBtns=a=>{lastBtns=a;armed=a.some(it=>Array.isArray(it)&&it[1]===shake);
 const toss=()=>{const a=rnd(2),b=rnd(2);stage.classList.add("jmode");stage.classList.remove("toss");void stage.offsetWidth;stage.classList.add("toss");drawJ($("j1"),!!a,true);drawJ($("j2"),!!b,false);sfx.jiao();return a!==b?"聖":a?"笑":"陰"};
 const RES={聖:"聖筊",笑:"笑筊",陰:"陰筊"};
 const usedNote=()=>used.size>1?`（這次已抽過 ${used.size} 支，不會重複）`:"";
+
+/* 單獨擲筊：只請示一件事，不抽籤 */
+{const pic=$("jbpic"),m=$("jbmsg"),go=$("jbgo"),t=$("jbt");let tally={聖:0,笑:0,陰:0},run=0,jbusy=false,jrec=null;
+ const sum=()=>{const n=tally.聖+tally.笑+tally.陰;t.textContent=n?`這件事擲了 ${n} 次：聖筊 ${tally.聖}、笑筊 ${tally.笑}、陰筊 ${tally.陰}`+(run>1?`｜連續 ${run} 個聖筊`:""):""};
+ const say=(b,s)=>{m.innerHTML=`<b>${esc(b)}</b><span>${esc(s)}</span>`};
+ go.onclick=()=>{if(jbusy)return;jbusy=true;go.disabled=true;
+  const a=rnd(2),b=rnd(2),r=a!==b?"聖":a?"笑":"陰";
+  pic.classList.remove("toss");void pic.offsetWidth;pic.classList.add("toss");drawJ($("k1"),!!a,true);drawJ($("k2"),!!b,false);sfx.jiao();
+  setTimeout(()=>{jbusy=false;go.disabled=false;go.textContent="再擲一次";tally[r]++;run=r==="聖"?run+1:0;
+   if(!jrec)jrec={j:1,t:Date.now()};Object.assign(jrec,{q:$("jbq").value.trim(),s:tally.聖,x:tally.笑,y:tally.陰,r:run});saveJ(jrec);renderHist();
+   if(r==="聖")say(run>=3?`連續三個聖筊！`:"聖筊！",run>=3?"聖母非常肯定，就照這樣做":"聖母應允"+(run===2?"，已連續兩個聖筊":"。重要的事可以再擲，連續三個聖筊更確定"));
+   else if(r==="笑")say("笑筊","問題可能沒說清楚，或聖母笑而不答；可以換個問法再稟告一次");
+   else say("陰筊","聖母不允，或時機未到；不要勉強，可以改天再問");
+   sum()},700)};
+ const setMode=j=>{document.documentElement.classList.toggle("jbm",j);$("mQ").setAttribute("aria-selected",String(!j));$("mJ").setAttribute("aria-selected",String(j));try{if(TTS)stopSpeak()}catch(e){}};
+ $("mQ").onclick=()=>setMode(false);$("mJ").onclick=()=>setMode(true);
+ if(location.hash==="#jb")setMode(true);
+ $("jbre").onclick=()=>{if(jbusy)return;tally={聖:0,笑:0,陰:0};run=0;jrec=null;$("jbq").value="";go.textContent="擲筊";say("誠心稟告後擲筊","聖筊＝應允　笑筊＝再問清楚　陰筊＝不宜");sum();toast("已重新計算，可以問下一件事")};
+}
 
 /* 稟告：記下求籤人與所問之事（可不填） */
 const ask=$("ask"),who=$("who"),what=$("what"),askSum=$("askSum"),pray=$("pray"),prayt=$("prayt");
@@ -648,11 +698,14 @@ function speak(rec,btn){
 
 /* 求籤紀錄（只存在本機） */
 const HK="yu2_hist";
-const getHist=()=>{try{return JSON.parse(localStorage.getItem(HK)||"[]").map(r=>Array.isArray(r)?{n:r[0],ts:r[1]}:r).filter(r=>r&&r.n>=1&&r.n<=66)}catch(e){return[]}};
+const getHist=()=>{try{return JSON.parse(localStorage.getItem(HK)||"[]").map(r=>Array.isArray(r)?{n:r[0],ts:r[1]}:r).filter(r=>r&&(r.j||(r.n>=1&&r.n<=66)))}catch(e){return[]}};
+const saveJ=rec=>{try{const h=getHist().filter(r=>!(r.j&&r.t===rec.t));h.unshift(rec);localStorage.setItem(HK,JSON.stringify(h.slice(0,30)))}catch(e){}};
+const jSum=r=>`擲筊 聖${r.s}・笑${r.x}・陰${r.y}`;
 const saveRec=rec=>{try{const h=getHist();h.unshift(rec);localStorage.setItem(HK,JSON.stringify(h.slice(0,30)))}catch(e){}};
 function renderHist(){const h=getHist();$("hsec").hidden=!h.length;
-  $("hl").innerHTML=h.map((r,i)=>`<li><button type="button" data-h="${i}"><span class="hd2">${esc(r.t?fmtShort(r.t):(r.ts||""))}</span><span class="hq">${esc([r.w,r.q].filter(Boolean).join("・"))}</span><span class="hn">第${cn(r.n)}籤・${esc(D[r.n-1][0])}</span></button></li>`).join("")}
+  $("hl").innerHTML=h.map((r,i)=>`<li><button type="button" data-h="${i}"><span class="hd2">${esc(r.t?fmtShort(r.t):(r.ts||""))}</span><span class="hq">${esc(r.j?(r.q||"（沒填所問之事）"):[r.w,r.q].filter(Boolean).join("・"))}</span><span class="hn">${r.j?esc(jSum(r)):`第${cn(r.n)}籤・${esc(D[r.n-1][0])}`}</span></button></li>`).join("")}
 $("hl").addEventListener("click",e=>{const b=e.target.closest("[data-h]");if(!b)return;const r=getHist()[+b.dataset.h];if(!r)return;
+  if(r.j){toast(`${r.q||"擲筊"}：${jSum(r).slice(3)}`+(r.r>1?`，最後連續 ${r.r} 個聖筊`:""));return}
   const rec=r.t?{n:r.n,t:r.t,w:r.w||"",q:r.q||"",c:r.c||""}:{n:r.n};const s=$("slip2");renderSlip(s,rec);$("sel").value=String(r.n);s.scrollIntoView({behavior:"smooth",block:"start"})});
 const hc=$("hclr");let armClr=false;
 hc.onclick=()=>{if(!armClr){armClr=true;hc.textContent="再按一次確定清除";setTimeout(()=>{armClr=false;hc.textContent="清除紀錄"},3000);return}
