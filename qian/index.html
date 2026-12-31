@@ -211,7 +211,7 @@ html.big h2{font-size:28px}
 <details class="ask pray"><summary>不知道怎麼稟告？看範例</summary>
 <div class="prayt"><h4>一、請示聖母在不在</h4><p>玉二聖母在上，弟子<span class="ph">（姓名）</span>請問聖母現在在嗎？若在，請賜聖筊。</p><h4>二、稟告所問之事</h4><p>玉二聖母在上，弟子<span class="ph">（姓名）</span>，<span class="ph">（出生年月日）</span>生，住在<span class="ph">（住址）</span>。弟子現在人在外面，不能到神桌前，誠心向聖母請示：<span class="ph">（所問之事）</span>。若是可以，請賜聖筊。</p><p class="tip">一次只問一件事。聖筊代表聖母應允；笑筊代表問題沒說清楚，或聖母笑而不答，可以換個問法再問；陰筊代表不宜、時機未到。</p></div>
 </details>
-<label class="jbq">所問之事（可不填，會記在紀錄裡）<input id="jbq" maxlength="30" placeholder="例如：明天去泡溫泉好不好" autocomplete="off"></label>
+<label class="jbq">所問之事（有填才會記在紀錄裡）<input id="jbq" maxlength="30" placeholder="例如：明天去泡溫泉好不好" autocomplete="off"></label>
 <div class="jbpic" id="jbpic" role="img" aria-label="竹頭筊"><span class="jw"><img id="k1" alt=""></span><span class="jw"><img id="k2" alt=""></span></div>
 <div class="msg" id="jbmsg" aria-live="polite"><b>先請示聖母在不在</b><span>稟告「玉二聖母在上，弟子請問聖母現在在嗎？」再擲筊</span></div>
 <div class="btns"><button type="button" class="main" id="jbgo">請示聖母在不在</button><button type="button" class="sub" id="jbhere">實體筊已得聖筊</button><button type="button" class="sub" id="jbre" hidden>換一件事問</button></div>
@@ -240,7 +240,7 @@ html.big h2{font-size:28px}
 <ul class="hl" id="hl"></ul>
 <p class="hnote">紀錄只存在這支手機裡；主畫面的 App 和瀏覽器打開的網頁，紀錄是分開的。<button type="button" class="linkbtn" id="hclr">清除紀錄</button></p>
 </section>
-<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。<br>版本 2026/12/31-3</p>
+<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。<br>版本 2026/12/31-4</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" hidden>
@@ -703,8 +703,10 @@ function speak(rec,btn){
 
 /* 求籤紀錄（只存在本機） */
 const HK="yu2_hist";
-const getHist=()=>{try{return JSON.parse(localStorage.getItem(HK)||"[]").map(r=>Array.isArray(r)?{n:r[0],ts:r[1]}:r).filter(r=>r&&(r.j||(r.n>=1&&r.n<=66)))}catch(e){return[]}};
-const saveJ=rec=>{try{const h=getHist().filter(r=>!(r.j&&r.t===rec.t));h.unshift(rec);localStorage.setItem(HK,JSON.stringify(h.slice(0,30)))}catch(e){}};
+const getHist=()=>{try{return JSON.parse(localStorage.getItem(HK)||"[]").map(r=>Array.isArray(r)?{n:r[0],ts:r[1]}:r).filter(r=>r&&(r.j?!!r.q:(r.n>=1&&r.n<=66)))}catch(e){return[]}};
+/* 單純擲筊沒填所問之事的不留紀錄（也清掉以前留下的） */
+try{const raw=JSON.parse(localStorage.getItem(HK)||"[]");if(Array.isArray(raw)&&raw.some(r=>r&&r.j&&!r.q))localStorage.setItem(HK,JSON.stringify(raw.filter(r=>!(r&&r.j&&!r.q))))}catch(e){}
+const saveJ=rec=>{try{const h=getHist().filter(r=>!(r.j&&r.t===rec.t));if(rec.q)h.unshift(rec);localStorage.setItem(HK,JSON.stringify(h.slice(0,30)))}catch(e){}};
 const jSum=r=>`擲筊 聖${r.s}・笑${r.x}・陰${r.y}`;
 const saveRec=rec=>{try{const h=getHist();h.unshift(rec);localStorage.setItem(HK,JSON.stringify(h.slice(0,30)))}catch(e){}};
 function renderHist(){const h=getHist();$("hsec").hidden=!h.length;
