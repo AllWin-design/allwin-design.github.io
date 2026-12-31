@@ -207,14 +207,14 @@ html.big h2{font-size:28px}
 
 <section class="jb" id="jb">
 <h2>單獨擲筊</h2>
-<p class="jbn">人不在家也可以用。不抽籤，只請示一件事。先誠心稟告，把事情問成「是不是、可不可以」的問題，再擲筊。</p>
+<p class="jbn">人不在家也可以用。不抽籤，只請示一件事。先請示聖母在不在，得到聖筊後再稟告所問之事，把事情問成「是不是、可不可以」的問題，再擲筊。</p>
 <details class="ask pray"><summary>不知道怎麼稟告？看範例</summary>
-<div class="prayt"><p>玉二聖母在上，弟子<span class="ph">（姓名）</span>，<span class="ph">（出生年月日）</span>生，住在<span class="ph">（住址）</span>。弟子現在人在外面，不能到神桌前，誠心向聖母請示：<span class="ph">（所問之事）</span>。若是可以，請賜聖筊。</p><p class="tip">一次只問一件事。聖筊代表聖母應允；笑筊代表問題沒說清楚，或聖母笑而不答，可以換個問法再問；陰筊代表不宜、時機未到。</p></div>
+<div class="prayt"><h4>一、請示聖母在不在</h4><p>玉二聖母在上，弟子<span class="ph">（姓名）</span>請問聖母現在在嗎？若在，請賜聖筊。</p><h4>二、稟告所問之事</h4><p>玉二聖母在上，弟子<span class="ph">（姓名）</span>，<span class="ph">（出生年月日）</span>生，住在<span class="ph">（住址）</span>。弟子現在人在外面，不能到神桌前，誠心向聖母請示：<span class="ph">（所問之事）</span>。若是可以，請賜聖筊。</p><p class="tip">一次只問一件事。聖筊代表聖母應允；笑筊代表問題沒說清楚，或聖母笑而不答，可以換個問法再問；陰筊代表不宜、時機未到。</p></div>
 </details>
 <label class="jbq">所問之事（可不填，會記在紀錄裡）<input id="jbq" maxlength="30" placeholder="例如：明天去泡溫泉好不好" autocomplete="off"></label>
 <div class="jbpic" id="jbpic" role="img" aria-label="竹頭筊"><span class="jw"><img id="k1" alt=""></span><span class="jw"><img id="k2" alt=""></span></div>
-<div class="msg" id="jbmsg" aria-live="polite"><b>誠心稟告後擲筊</b><span>聖筊＝應允　笑筊＝再問清楚　陰筊＝不宜</span></div>
-<div class="btns"><button type="button" class="main" id="jbgo">擲筊</button><button type="button" class="sub" id="jbre">換一件事問</button></div>
+<div class="msg" id="jbmsg" aria-live="polite"><b>先請示聖母在不在</b><span>稟告「玉二聖母在上，弟子請問聖母現在在嗎？」再擲筊</span></div>
+<div class="btns"><button type="button" class="main" id="jbgo">請示聖母在不在</button><button type="button" class="sub" id="jbhere">實體筊已得聖筊</button><button type="button" class="sub" id="jbre" hidden>換一件事問</button></div>
 <p class="jbt" id="jbt"></p>
 </section>
 
@@ -240,7 +240,7 @@ html.big h2{font-size:28px}
 <ul class="hl" id="hl"></ul>
 <p class="hnote">紀錄只存在這支手機裡；主畫面的 App 和瀏覽器打開的網頁，紀錄是分開的。<button type="button" class="linkbtn" id="hclr">清除紀錄</button></p>
 </section>
-<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。<br>版本 2026/12/31-2</p>
+<p class="note">籤詩與籤詩解依臺中市元保宮保生大帝靈籤六十六首。<br>版本 2026/12/31-3</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <div class="modal" id="modal" hidden>
@@ -472,13 +472,18 @@ const RES={聖:"聖筊",笑:"笑筊",陰:"陰筊"};
 const usedNote=()=>used.size>1?`（這次已抽過 ${used.size} 支，不會重複）`:"";
 
 /* 單獨擲筊：只請示一件事，不抽籤 */
-{const pic=$("jbpic"),m=$("jbmsg"),go=$("jbgo"),t=$("jbt");let tally={聖:0,笑:0,陰:0},run=0,jbusy=false,jrec=null;
+{const pic=$("jbpic"),m=$("jbmsg"),go=$("jbgo"),t=$("jbt");let tally={聖:0,笑:0,陰:0},run=0,jbusy=false,jrec=null,here=false;
+ const gotHere=()=>{here=true;go.textContent="擲筊";$("jbhere").hidden=true;$("jbre").hidden=false;say("聖筊！聖母在","請稟告所問之事，再擲筊請示")};
+ $("jbhere").onclick=()=>{if(!jbusy)gotHere()};
  const sum=()=>{const n=tally.聖+tally.笑+tally.陰;t.textContent=n?`這件事擲了 ${n} 次：聖筊 ${tally.聖}、笑筊 ${tally.笑}、陰筊 ${tally.陰}`+(run>1?`｜連續 ${run} 個聖筊`:""):""};
  const say=(b,s)=>{m.innerHTML=`<b>${esc(b)}</b><span>${esc(s)}</span>`};
  go.onclick=()=>{if(jbusy)return;jbusy=true;go.disabled=true;
   const a=rnd(2),b=rnd(2),r=a!==b?"聖":a?"笑":"陰";
   pic.classList.remove("toss");void pic.offsetWidth;pic.classList.add("toss");drawJ($("k1"),!!a,true);drawJ($("k2"),!!b,false);sfx.jiao();
-  setTimeout(()=>{jbusy=false;go.disabled=false;go.textContent="再擲一次";tally[r]++;run=r==="聖"?run+1:0;
+  setTimeout(()=>{jbusy=false;go.disabled=false;
+   if(!here){if(r==="聖"){gotHere();return}go.textContent="再請示一次";
+    if(r==="笑")say("笑筊","請再誠心稟告一次，請問聖母在不在");else say("陰筊","聖母可能暫時不在，稍等一下再請示");return}
+   go.textContent="再擲一次";tally[r]++;run=r==="聖"?run+1:0;
    if(!jrec)jrec={j:1,t:Date.now()};Object.assign(jrec,{q:$("jbq").value.trim(),s:tally.聖,x:tally.笑,y:tally.陰,r:run});saveJ(jrec);renderHist();
    if(r==="聖")say(run>=3?`連續三個聖筊！`:"聖筊！",run>=3?"聖母非常肯定，就照這樣做":"聖母應允"+(run===2?"，已連續兩個聖筊":"。重要的事可以再擲，連續三個聖筊更確定"));
    else if(r==="笑")say("笑筊","問題可能沒說清楚，或聖母笑而不答；可以換個問法再稟告一次");
@@ -487,7 +492,7 @@ const usedNote=()=>used.size>1?`（這次已抽過 ${used.size} 支，不會重�
  const setMode=j=>{document.documentElement.classList.toggle("jbm",j);$("mQ").setAttribute("aria-selected",String(!j));$("mJ").setAttribute("aria-selected",String(j));try{if(TTS)stopSpeak()}catch(e){}};
  $("mQ").onclick=()=>setMode(false);$("mJ").onclick=()=>setMode(true);
  if(location.hash==="#jb")setMode(true);
- $("jbre").onclick=()=>{if(jbusy)return;tally={聖:0,笑:0,陰:0};run=0;jrec=null;$("jbq").value="";go.textContent="擲筊";say("誠心稟告後擲筊","聖筊＝應允　笑筊＝再問清楚　陰筊＝不宜");sum();toast("已重新計算，可以問下一件事")};
+ $("jbre").onclick=()=>{if(jbusy)return;tally={聖:0,笑:0,陰:0};run=0;jrec=null;$("jbq").value="";go.textContent="擲筊";say("聖母在，請稟告下一件事","聖筊＝應允　笑筊＝再問清楚　陰筊＝不宜");sum();toast("已重新計算，可以問下一件事")};
 }
 
 /* 稟告：記下求籤人與所問之事（可不填） */
